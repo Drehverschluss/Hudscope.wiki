@@ -1,0 +1,1 @@
+Hudscope for NeoForge 1.21.1 · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/hudscope) · [Source](https://github.com/Drehverschluss/Hudscope) · [Report a bug](https://github.com/Drehverschluss/Hudscope/issues)

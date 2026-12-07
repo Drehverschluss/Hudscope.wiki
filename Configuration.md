@@ -1,0 +1,97 @@
+# Configuration
+
+## The config screen
+
+![Config screen](https://raw.githubusercontent.com/Drehverschluss/Hudscope/main/docs/images/config-screen.png)
+
+Open it in one of three ways:
+
+- the *Config* button in the mod list
+- the command `/hudscope config`
+- the key *Open settings* (*Options → Controls → Hudscope*, not bound by default)
+
+In a world, every change shows on your real HUD at once. *Done* or Esc saves, *Cancel* takes everything back.
+
+| Button | What it does |
+|---|---|
+| Example Effects | shows 15 example effects instead of your own, so you can try positions and looks. They do nothing and are gone when you close the screen |
+| Show Only the HUD | hides the settings until you click or press a key |
+| Defaults | sets everything to its default; click twice to confirm |
+| Open class_resources.json | opens the list of class resources in your text editor |
+| Reload | reads both files again; changes that are not saved are lost |
+
+Settings that do nothing at the moment are greyed out, and their tooltip tells you why.
+
+## The file
+
+`config/hudscope/client.json` has the same options with comments. After editing it by hand, run `/hudscope reload` or press F3+T. Missing options get their default and unknown ones are removed. If a value is out of range or the file is not valid JSON, the old file is kept as `client.json.bak`.
+
+### hud
+
+| Option | Default | Meaning |
+|---|---|---|
+| `enabled` | `true` | Hudscope replaces the vanilla HUD. `false`: the HUD is as without Hudscope |
+
+### orbs
+
+| Option | Default | Meaning |
+|---|---|---|
+| `showNumbers` | `true` | Current and maximum value in the middle of the orbs |
+| `lowHealthPulse` | `0.25` | The health orb pulses at or below this share of your health. `0` turns it off |
+| `damageTrail` | `true` | Lost health and spent mana stay bright for a moment |
+| `slosh` | `true` | The liquid sloshes. `false`: only calm waves |
+
+### belt
+
+| Option | Default | Meaning |
+|---|---|---|
+| `toughnessFull` | `12` | Armor toughness at which the shield is completely dark (1 to 1000; the slider goes up to 40) |
+
+### xp
+
+| Option | Default | Meaning |
+|---|---|---|
+| `style` | `MEDALLION` | `MEDALLION`: progress in the level medallion. `BAR`: a bar between skills and hotbar |
+| `medallion` | `FILL` | `FILL` from below or `RING`, only with `MEDALLION` |
+| `divider` | `ENGRAVED` | Line between skills and hotbar: `ENGRAVED` or `BRONZE`, only with `MEDALLION` and Spell Engine |
+
+### skills
+
+| Option | Default | Meaning |
+|---|---|---|
+| `showKeys` | `true` | Key on every skill slot |
+| `showCooldownNumbers` | `true` | Remaining cooldown as a number. `false`: the slot is only dark |
+
+### effects
+
+| Option | Default | Meaning |
+|---|---|---|
+| `goodPosition` | `BESIDE_ORB` | Left side: `BESIDE_ORB`, `ABOVE_ORB` or `SCREEN_CORNER` |
+| `badPosition` | `BESIDE_ORB` | The same for the right side |
+| `frame` | `COLORED` | `COLORED` (3 effects per row) or `NONE` (4 per row) |
+| `time` | `BAR` | Remaining time: `BAR`, `TEXT` (number) or `NONE` |
+| `maxRows` | `3` | Rows per side, 1 to 8. Beside the orbs and with frames at most 3; above the orbs as many as the height of the screen allows |
+| `neutralEffectsSide` | `RIGHT` | `RIGHT`: with the harmful effects. `LEFT`: with the good ones |
+| `showHiddenEffects` | `true` | Also shows effects without an icon in the vanilla HUD, for example from many worn items |
+| `hiddenEffects` | `[]` | Effects that are never shown, for example `["minecraft:night_vision"]` |
+
+### chat
+
+| Option | Default | Meaning |
+|---|---|---|
+| `lift` | `AUTO` | Draws the chat above the left orb. `AUTO`: only if it would cover the orb, and never with ChatDeck. `ALWAYS` or `NEVER` |
+
+### layers
+
+| Option | Default | Meaning |
+|---|---|---|
+| `hiddenLayers` | `[]` | Further HUD layers of other mods to hide, see [For pack makers](For-Pack-Makers#hiding-hud-parts-of-other-mods) |
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `/hudscope config` | opens the config screen |
+| `/hudscope reload` | reads `client.json` and `class_resources.json` again |
+
+Both run on your client only, so they work on servers without Hudscope too.
