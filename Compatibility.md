@@ -14,6 +14,7 @@ Hudscope needs only NeoForge 21.1.265 or newer for Minecraft 1.21.1.
 | AppleSkin | 3.0.9 |
 | Artifacts | 13.2.5 |
 | JourneyMap | 1.21.1-6.0.10 |
+| RarityCore | 1211.14.9 |
 
 These are the versions I tested. With an older version of one of these mods, NeoForge shows an error and does not start the game; update the mod in that case.
 

@@ -14,6 +14,7 @@ All integrations are optional and work without any setup. The displays Hudscope 
 | Farmer's Delight | Nourishment and Comfort with the other effects | its overlays on the vanilla bars |
 | More RPG Library | dark green health orb with Fatal Poison | – |
 | JourneyMap | effects in the upper corner move beside or below the minimap | – |
+| RarityCore | its rarity backgrounds fill the hotbar and offhand slots, behind the bronze corners | its smaller backgrounds (16 x 16) in these slots |
 | Inventory HUD+ | – | its effect display, because Hudscope shows the same |
 
 ## Settings of the other mods that still count
@@ -22,6 +23,7 @@ All integrations are optional and work without any setup. The displays Hudscope 
 - **Combat Roll:** arrow color, background opacity, show when full, show in creative, show the key. The position of the key label does not apply.
 - **AppleSkin:** the switches for the food preview (also for the offhand) and the health preview, and the strength of the blinking. Saturation is always shown.
 - **Artifacts:** `enableCooldownOverlay`. Its offset does not apply.
+- **RarityCore:** everything about its backgrounds: on or off, color or texture, colors per rarity, items without a rarity. Inventories and tooltips are not touched.
 
 ## Class resources
 
@@ -50,5 +52,6 @@ An update of another mod can break an integration. Then only that integration is
 | Icarus | the ring shows Paraglider's stamina |
 | AppleSkin | no food preview |
 | Artifacts | its own cooldown display, which may be behind the belt |
+| RarityCore | its own smaller backgrounds (16 x 16) in the slots |
 
 Please [report it](https://github.com/Drehverschluss/Hudscope/issues) with your log and the version of the other mod.
