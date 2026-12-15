@@ -14,6 +14,7 @@ I built it mainly for my modpack [ImmersiveRPG & MineColonies](https://www.curse
 
 - **Orbs with moving liquid** for health and mana, with hunger, stamina and air in the grooves around them. See [The HUD](The-HUD).
 - **Nine skill slots** for Spell Engine right above the hotbar, with keys, cooldowns and a cast bar.
+- **Body temperature** with Cold Sweat: ice and heat in the orbs, on the frames and the belt, frozen health as a lid of ice.
 - **Status effects** with three positions, optional frames and three ways to show the remaining time.
 - **Every integration is optional.** What you don't have installed simply isn't there. See [[Integrations]].
 - **Config screen** with your real HUD as a preview. See [[Configuration]].

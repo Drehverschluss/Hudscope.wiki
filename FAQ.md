@@ -48,6 +48,15 @@ Turn off the sloshing in the settings; then there are only calm waves.
 **Does Hudscope cost FPS?**
 Very little. With nine spells and many effects, drawing the whole HUD took about 0.7 ms of CPU time per frame on my PC, and less than 0.5 ms with ImmediatelyFast.
 
+**Why is there ice or soot on my orbs?**
+You have Cold Sweat installed, and the orbs show your body temperature. See [Integrations](Integrations#cold-sweat). You can switch it off for one orb, both orbs or the belt in the section `temperature` of the settings.
+
+**Why does my health orb have a lid of ice?**
+In the cold Cold Sweat freezes part of your health, and it does not heal until you warm up. The lid shows exactly that part.
+
+**Where is Cold Sweat's temperature icon?**
+To the left above the belt. With a thermometer in your hotbar you also see the numbers.
+
 **Can I use it in my modpack?**
 Yes. See [For pack makers](For-Pack-Makers).
 

@@ -75,6 +75,17 @@ Settings that do nothing at the moment are greyed out, and their tooltip tells y
 | `showHiddenEffects` | `true` | Also shows effects without an icon in the vanilla HUD, for example from many worn items |
 | `hiddenEffects` | `[]` | Effects that are never shown, for example `["minecraft:night_vision"]` |
 
+### temperature
+
+Only with Cold Sweat; without it the options are greyed out in the config screen.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `enabled` | `true` | Hudscope shows your body temperature and hides Cold Sweat's temperature icons at the hotbar. `false`: Cold Sweat's own displays stay, the HUD is as without Cold Sweat |
+| `orbEffects` | `BOTH` | Ice and heat in the glass and on the frames: `BOTH` orbs, only the `HEALTH` orb, or `OFF`. The ice lid and the flash on damage are always in the health orb only |
+| `beltEffects` | `true` | Frost, icicles, soot, glow and lava lines creep from the orbs onto the belt; the colder or hotter, the further. Each half follows its orb. Does nothing with `orbEffects` `OFF` |
+| `indicator` | `true` | The temperature readout to the left above the belt. Cold Sweat's switches for its icon, readout and gauge apply as well |
+
 ### chat
 
 | Option | Default | Meaning |

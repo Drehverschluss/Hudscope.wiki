@@ -103,6 +103,12 @@ You can choose the position for each side separately. If the screen is too narro
 - Effects keep their place. After one ends, its place stays free for two seconds in case it comes back, then the others move up.
 - **More effects than places:** "+N" counts the rest. A new effect always gets a place; it takes the one of an infinite or long effect.
 
+## Temperature (Cold Sweat)
+
+![Both orbs in the cold and in the heat](https://raw.githubusercontent.com/Drehverschluss/Hudscope/main/docs/images/temperature-cold-hot.png)
+
+With Cold Sweat both orbs show your body temperature: rime, ice crystals and frost in the cold, a glowing rim, soot, embers, boiling and steam in the heat. The frames get frost and icicles or soot and glowing edges that break open into cracks of lava, and frost, icicles, soot and lava creep onto the belt the further, the colder or hotter you are. The health orb shows your frozen health as a lid of ice and flashes on cold and heat damage. A readout with Cold Sweat's icons sits to the left above the belt. Details: [Integrations](Integrations#cold-sweat).
+
 ## Special cases
 
 ### Riding
@@ -115,7 +121,7 @@ The left groove shows the health of your mount. On mounts that can jump, the jum
 
 ![Creative mode](https://raw.githubusercontent.com/Drehverschluss/Hudscope/main/docs/images/creative.png)
 
-In creative mode there is only the belt, without orbs, armor and level. Spectator mode shows the vanilla HUD, and F1 hides everything.
+In creative mode there is only the belt, without orbs, armor and level. With Cold Sweat the temperature around you is shown above its left end. Spectator mode shows the vanilla HUD, and F1 hides everything.
 
 ### Without a mana mod
 

@@ -15,6 +15,7 @@ Hudscope needs only NeoForge 21.1.265 or newer for Minecraft 1.21.1.
 | Artifacts | 13.2.5 |
 | JourneyMap | 1.21.1-6.0.10 |
 | RarityCore | 1211.14.9 |
+| Cold Sweat | 2.4.5 |
 
 These are the versions I tested. With an older version of one of these mods, NeoForge shows an error and does not start the game; update the mod in that case.
 
@@ -29,6 +30,10 @@ Also tested: Farmer's Delight 1.3.4, More RPG Library 2.8.4, Wizards 3.1.3, Rogu
 | ChatDeck | The automatic chat lift stays off |
 | Quark | The elytra icon is above the HUD; a very long item name can touch it. The usage ticker stays at the vanilla hotbar, turn it off or move it |
 | Immersive Aircraft | The aircraft health is above the HUD. The engine display at the vanilla hotbar is not visible |
+
+## Temperature mods
+
+Cold Sweat 2.4.5 is supported, see [[Integrations]]. Its screen effects (frost at the edges, heat haze) are not part of the HUD and stay as they are. Data packs that change Cold Sweat's temperature effects are followed: the ice crystals use the range of its frozen hearts, the soot the range of its heat haze. Its cold and heat damage is recognised by Cold Sweat's own damage types; other damage types added by data packs do not make the orb flash. Other temperature mods are not supported.
 
 ## Performance mods and shaders
 
