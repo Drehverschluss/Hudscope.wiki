@@ -69,6 +69,9 @@ The config names a theme that does not exist, for example because its resource p
 **Something sticks out over my HUD in some themes.**
 Those are the decorations of the theme. They never cover items or numbers; turn off *Decorations* if you prefer the HUD without them.
 
+**The HUD is huge after I turned on the HD pack.**
+Your Hudscope is older than 0.4.0 and does not know the HD pictures yet. Update Hudscope to 0.4.0 or later, or turn the HD pack off. See [Themes](Themes#hd-pack-since-040).
+
 **Can I make my own theme?**
 Yes, in a resource pack. See [Creating a theme](Creating-a-theme).
 

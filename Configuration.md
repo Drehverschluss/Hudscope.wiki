@@ -117,6 +117,6 @@ Only with Cold Sweat; without it the options are greyed out in the config screen
 |---|---|
 | `/hudscope config` | opens the config screen |
 | `/hudscope reload` | reads `client.json` and `class_resources.json` again |
-| `/hudscope themes` | lists every theme found with its author, the resource pack it comes from and the warnings of the last resource load (also in the log), see [[Themes]] |
+| `/hudscope themes` | lists every theme found with its author, the resource pack it comes from and the warnings of the last resource load (also in the log); *since 0.4.0* also its pictures with a higher resolution ("higher resolution: ..."), see [[Themes]] |
 
 All of them run on your client only, so they work on servers without Hudscope too.

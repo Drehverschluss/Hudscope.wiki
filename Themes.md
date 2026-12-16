@@ -51,6 +51,18 @@ All themes except Forge are made from the HUD designs by The Floofy Poofy (see [
 
 ![End](https://raw.githubusercontent.com/Drehverschluss/Hudscope/main/docs/images/theme-end.png)
 
+## HD pack (since 0.4.0)
+
+![Archwood built in and with the HD pack](https://raw.githubusercontent.com/Drehverschluss/Hudscope/main/docs/images/theme-hd-comparison.png)
+
+The resource pack **Hudscope HD Themes** draws the seven themes by The Floofy Poofy in a higher resolution: Nether Fortress, Archwood, Arcane Purple-Gold, Deepslate with Diamond, Deepslate with Ores, Geode and End. Belt, flat belt, orb frames, armor shield and level medallion come in four times the resolution, made from the original designs; the layout stays exactly the same. Forge stays pixel art, and so do the small parts (selection, skill and effect frames, cast bar, dividers).
+
+- **Download:** **TODO – link to the HD pack, added with the release.**
+- Put the zip into your `resourcepacks` folder and turn it on (Options > Resource Packs). Choose the theme as always; turn the pack off, and the themes are pixel art again.
+- **Needs Hudscope 0.4.0 or later.** An older Hudscope draws the HD pictures four times too large.
+- The HD pictures are drawn smoothly scaled down, so they are sharp at every GUI scale. They need a few MB of graphics memory, only for the theme you see.
+- `/hudscope themes` shows a line "higher resolution: ..." under each theme the pack changes.
+
 ## Choosing a theme
 
 In the config screen (see [[Configuration]]), section *Theme*, click the button next to *Theme* until it shows the theme you want. It switches through every theme that is loaded, the built-in ones and those of your resource packs, and you see it on your HUD at once. *Done* saves it.
@@ -105,7 +117,7 @@ Some themes have decorations beyond the belt and the orbs: battlements, lanterns
 
 ![/hudscope themes](https://raw.githubusercontent.com/Drehverschluss/Hudscope/main/docs/images/hudscope-themes-command.png)
 
-The command lists every theme Hudscope found, with its id, name, author and the resource pack it comes from (`mod/hudscope` for the built-in ones, `file/...` for resource packs), and the warnings of the last resource load. A theme in red could not be loaded, with the reason. The same lines are written to `logs/latest.log`.
+The command lists every theme Hudscope found, with its id, name, author and the resource pack it comes from (`mod/hudscope` for the built-in ones, `file/...` for resource packs), and the warnings of the last resource load. A theme in red could not be loaded, with the reason. *Since 0.4.0* a turquoise line "higher resolution: belt.png x4 (file/Hudscope HD Themes), ..." lists the pictures of a theme that have a higher resolution and the resource pack they come from, for example with the HD pack. The same lines are written to `logs/latest.log`.
 
 ## When something is wrong with a theme
 
