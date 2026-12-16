@@ -1,0 +1,344 @@
+# Creating a theme
+
+This page is for resource pack and modpack makers. A Hudscope theme is a folder in a resource pack with a `theme.json` and PNG files. You can make a whole theme of your own, or replace single graphics of a built-in one. No code and no mod are needed; Hudscope finds the theme when resources load, checks every file and tells you what is wrong.
+
+How the themes look and how players choose them: [[Themes]].
+
+## Downloads
+
+| What | Download |
+|---|---|
+| Templates: every graphic as a 1:1 template with a guide layer, an overview of all parts, the orb frame with its angles, a picture about offsets | [Hudscope-Theme-Templates.zip](https://github.com/Drehverschluss/Hudscope/raw/main/theme-kit/Hudscope-Theme-Templates.zip) |
+| Example resource pack "Hudscope Example Theme": a theme of its own (Verdigris) and one replaced graphic of Forge | [Hudscope-Example-Theme.zip](https://github.com/Drehverschluss/Hudscope/raw/main/theme-kit/Hudscope-Example-Theme.zip) |
+| Both to look at on GitHub | [theme-kit/](https://github.com/Drehverschluss/Hudscope/tree/main/theme-kit) |
+
+The templates are the graphics of Forge at the exact size of their places; you can paint over them and they load as they are. Each has a `<name>_guides.png` of the same size to put on a layer above your drawing (hide it before you save). The colors of the guides are explained in the `README.txt` of the templates. The templates and the example pack are under the MIT license: use them for your own themes as you like.
+
+![All parts in 4x](https://raw.githubusercontent.com/Drehverschluss/Hudscope/main/theme-kit/templates/Hudscope-Theme-Overview.png)
+
+## Quick start
+
+1. Unzip `Hudscope-Example-Theme.zip` into your `resourcepacks` folder and turn it on (Options > Resource Packs).
+2. Choose "Verdigris (Example)" in the Hudscope settings, section *Theme*.
+3. Change a picture in `assets/hudscope_example/hudscope_themes/verdigris/`, press F3+T and look.
+4. Run `/hudscope themes`: it lists your theme and every warning.
+5. When it works, rename the namespace and the folder (see below) and make it yours.
+
+## Folder and namespace
+
+```
+<your resource pack>/
+  pack.mcmeta                       (pack_format 34 for Minecraft 1.21.1)
+  assets/<namespace>/hudscope_themes/<id>/
+    theme.json
+    belt.png, orb_frame.png, ...    (the graphics, see "All files")
+    overlays/...                    (optional, Cold Sweat)
+```
+
+- The theme id is `<namespace>:<id>`, for example `assets/mypack/hudscope_themes/ruins/` is `mypack:ruins`. Use a namespace of your own, not `hudscope`; namespace and folder are lower case (`a-z`, `0-9`, `_`, `-`, `.`).
+- The folder must be directly in `hudscope_themes/`. A `theme.json` deeper down is ignored with a warning.
+- Every graphic is one PNG, drawn at **one picture pixel per GUI pixel** (like the vanilla GUI textures). Hudscope draws them without any smoothing. Larger pictures are only for designing.
+- A file you leave out comes from the fallback theme (Forge unless you name another one). A theme can be just a `theme.json` and one picture.
+- A higher resource pack replaces single files of a lower one, as with any resource. That is also how you replace a graphic of a built-in theme (see below).
+
+## theme.json
+
+```json
+{
+  "format": 1,
+  "name": "Verdigris (Example)",
+  "author": "Drehverschluss",
+  "belt": { "x": 0, "y": -8 },
+  "beltFlat": { "x": 0, "y": -8 },
+  "orbFrame": { "x": 0, "y": -6, "right": "mirror" },
+  "offsets": {
+    "castbar": { "x": -4, "y": -6 },
+    "xp_divider_engraved": { "x": 0, "y": -2 },
+    "armor_shield": { "x": 0, "y": -4 },
+    "armor_shield_tough": { "x": 0, "y": -4 }
+  },
+  "groove": { "from": 55, "to": 175 },
+  "colors": { "grooveEmpty": "#10201E", "keyText": "#CFE8DC", "effectLevelText": "#9FF5D8" },
+  "fallback": "hudscope:forge"
+}
+```
+
+| Key | Type | Default | Meaning |
+|---|---|---|---|
+| `format` | number | required | Must be `1`. Otherwise the theme is not loaded |
+| `name` | text | the folder name | Shown in the config screen and in `/hudscope themes`. It may also be a translation key from your pack's lang files, for example `"theme.mypack.ruins"` with `"theme.mypack.ruins": "Ruins"` in `assets/mypack/lang/en_us.json`; without a translation the text is shown as it is |
+| `author` | text | empty | Shown in `/hudscope themes` |
+| `belt` | object `x`, `y` | place in the middle of the picture | Where the place of the belt (332 x 67) is in `belt.png`, see "offsets" |
+| `beltFlat` | object `x`, `y` | the value of `belt` | The same for `belt_flat.png` (332 x 44) |
+| `orbFrame` | object `x`, `y`, `right` | place in the middle, `"mirror"` | Where the place of the frame (81 x 81) is in `orb_frame.png`. `right`: `"mirror"` (the right orb gets the left frame mirrored) or the file name of a right frame of its own, for example `"orb_frame_right"` |
+| `offsets` | object | empty | For every other graphic: `"<file name>": { "x": ..., "y": ... }`, the file name without `.png` |
+| `groove` | object `from`, `to` | `55`, `175` | Where the groove of the orb frames is open, in degrees (0 = straight down, 180 = straight up, measured on the outer side). The hunger and stamina bars fill from `from` to `to` |
+| `colors` | object | the fallback's colors | Colors of the code that belong to the look, see "Colors" |
+| `fallback` | theme id | `hudscope:forge` | Where missing or broken graphics and missing colors come from. Its own fallback is used next, Forge at the end |
+| `scale` | number | `1` | Leave it out. Only `1` is allowed; any other value and the theme is not loaded |
+| `_comment` | anything | | Ignored, for your notes (also inside the objects) |
+
+- Unknown keys give a warning (also inside `belt`, `orbFrame`, `groove` and `offsets`), the theme loads anyway.
+- **The format stays.** `format` stays `1`: later versions of Hudscope only add new, optional keys. An older Hudscope warns about keys it does not know and loads the theme anyway.
+
+## All files
+
+Sizes in GUI pixels (1 picture pixel = 1 GUI pixel). "Place" is the box the HUD reserves; a picture may be larger (see offsets). Positions are relative to the top left corner of the belt box (the belt box itself starts 166 px left of the middle of the screen, at its bottom edge).
+
+| File | Place | Kind | Where | What the code draws on it | Tinted | Must stay transparent | Group | If it is broken |
+|---|---|---|---|---|---|---|---|---|
+| `belt.png` | 332 x 67 | canvas | screen x cx-166, bottom edge of the screen | drawn first; on it: skill icons, items, XP fill, roll charges, attack indicator (see "Places on the belt") | no | nothing is checked; keep the slot insides plain | - | from the fallback |
+| `belt_flat.png` | 332 x 44 | canvas | the same, 44 high (without Spell Engine skills) | as belt.png without the skill row: the belt with its rows 8 to 30 cut out | no | nothing is checked | - | from the fallback |
+| `orb_frame.png` | 81 x 81 | canvas | -69,-14; left orb; the right one at x 320 is its mirror image (or orbFrame.right) | drawn over the liquid, the groove fill and the belt ends; numbers and steam on top | no | glass and groove (see "Orb frame") | - | from the fallback |
+| `castbar.png` | 122 x 9 | part | 105,-12; cx-61, 3 px above the belt | frame only while casting; the fill 116 x 3 at 3,3 on top, in the color of the spell school | no | - | - | from the fallback |
+| `xp_divider_engraved.png` | 230 x 7 | part | 51,31; over the XP groove (full belt, xp.style = MEDALLION) | over the XP groove; config xp.divider = ENGRAVED (default) | no | - | - | from the fallback |
+| `xp_divider_bronze.png` | 230 x 7 | part | 51,31; over the XP groove (full belt, xp.style = MEDALLION) | the same, xp.divider = BRONZE | no | - | - | from the fallback |
+| `xp_divider_plain.png` | 230 x 7 | part | flat belt 51,8; flat belt only (no skill row) | the same on the flat belt (no line, the groove is right below the edge) | no | - | - | from the fallback |
+| `skill_frame.png` | 24 x 23 | part | 54,8 (+25 per slot); over each of the 9 skill slots (full belt) | over a slot with a spell: icon 18 x 16 at 3,4 below, cooldown and key on top | yes, by origin of the spell | inside 18 x 16 at 3,4 (checked) | - | from the fallback |
+| `skill_frame_empty.png` | 24 x 23 | part | 54,8 (+25 per slot); over each of the 9 skill slots (full belt) | over a slot without a spell | no | inside 18 x 16 at 3,4 (checked) | - | from the fallback |
+| `hotbar_selection.png` | 26 x 26 | part | 53,37 (+25 per slot); around the selected hotbar slot | over the selected socket, below the item | no | window 18 x 18 at 4,4 (checked) | - | from the fallback |
+| `hotbar_socket_corners.png` | 24 x 24 | part | 54,38 (+25 per slot); on each filled hotbar socket and the offhand socket (at 21,38), only with RarityCore | over the rarity background (18 x 18 inside the socket), below the item | no | inside 18 x 18 at 3,3 (checked) | - | from the fallback |
+| `armor_shield.png` | 26 x 29 | part | 19,7; same place over the flat belt: y -16, above its upper edge; not in Creative | the number on top (9 px from the top of the place, centred) | no | - | `armor_shield`, `armor_shield_tough` | the whole group from the fallback |
+| `armor_shield_tough.png` | 26 x 29 | part | 19,7; same place over the flat belt: y -16, above its upper edge; not in Creative | its rows from the bottom over the shield, as many as the armor toughness fills (all rows at toughnessFull) | no | - | `armor_shield`, `armor_shield_tough` | the whole group from the fallback |
+| `level_medallion.png` | 26 x 26 | part | 290,6; flat belt: y 6; not in Creative | ring or fill and the level (9 px from the top) on top | no | - | `level_medallion`, `level_medallion_ring`, `level_medallion_fill`, `level_medallion_fill_top` | the whole group from the fallback |
+| `level_medallion_ring.png` | 26 x 26 | part | 290,6; flat belt: y 6; not in Creative | not drawn as a picture: its pixels appear one by one, clockwise from the top (xp.medallion = RING) | no | - | `level_medallion`, `level_medallion_ring`, `level_medallion_fill`, `level_medallion_fill_top` | the whole group from the fallback |
+| `level_medallion_fill.png` | 26 x 26 | part | 290,6; flat belt: y 6; not in Creative | not drawn as a picture: its pixels in rows 5 to 20 appear from the bottom (xp.medallion = FILL, default) | no | - | `level_medallion`, `level_medallion_ring`, `level_medallion_fill`, `level_medallion_fill_top` | the whole group from the fallback |
+| `level_medallion_fill_top.png` | 26 x 26 | part | 290,6; flat belt: y 6; not in Creative | not drawn as a picture: the row at the top of the fill comes from here | no | - | `level_medallion`, `level_medallion_ring`, `level_medallion_fill`, `level_medallion_fill_top` | the whole group from the fallback |
+| `effect_frame.png` | 24 x 24 | part | around each effect icon (18 x 18 at 3,3) | below the effect icon; with effects.time = BAR the bar 16 x 2 at 4,19 on top | no | - | `effect_frame`, `effect_frame_tint` | the whole group from the fallback |
+| `effect_frame_tint.png` | 24 x 24 | part | the same place | over the effect icon, tinted | yes: good, bad, neutral | inside 18 x 18 at 3,3 (checked) | `effect_frame`, `effect_frame_tint` | the whole group from the fallback |
+
+Missing file: quietly from the fallback theme. Broken file (not a PNG, smaller than its place, its place not fully inside the picture, glass or groove covered): one warning, then from the fallback theme. Covering a checked area: one warning, used anyway; 3 x 3 pixels in each corner of a checked area may be covered (rivets, corner pieces).
+
+### Places on the belt
+
+What the code draws on `belt.png` (box 332 x 67). Not checked, but these areas should be plain: items, icons and numbers are drawn on them.
+
+| What | x, y | Size |
+|---|---|---|
+| skill slot 1 (then every 25 px) | 54,8 | 24 x 23 |
+| skill icon 1 (then every 25 px) | 57,12 | 18 x 16 |
+| hotbar socket 1 (then every 25 px) | 54,38 | 24 x 24 |
+| hotbar inside 1 (then every 25 px) | 57,41 | 18 x 18 |
+| offhand socket | 21,38 | 24 x 24 |
+| offhand inside | 24,41 | 18 x 18 |
+| XP groove (xp.style = BAR; jump bar while riding) | 54,33 | 224 x 3 |
+| armor shield | 19,7 | 26 x 29 |
+| level medallion | 290,6 | 26 x 26 |
+| XP divider | 51,31 | 230 x 7 |
+| Combat Roll charges (key cap above them) | 281,43 | 39 x 15 |
+| attack indicator (without Combat Roll) | 294,41 | 18 x 18 |
+
+`belt_flat.png` (box 332 x 44) is the belt without its rows 8 to 30 (the skill row). Lower part as on the full belt, 23 rows higher:
+
+| What | x, y | Size |
+|---|---|---|
+| hotbar socket 1 (then every 25 px) | 54,15 | 24 x 24 |
+| hotbar inside 1 (then every 25 px) | 57,18 | 18 x 18 |
+| offhand socket | 21,15 | 24 x 24 |
+| offhand inside | 24,18 | 18 x 18 |
+| XP divider (plain) | 51,8 | 230 x 7 |
+| level medallion | 290,6 | 26 x 26 |
+| armor shield (rises above the flat belt) | 19,-16 | 26 x 29 |
+
+## The canvases: belt, flat belt, orb frame
+
+### Belt
+
+`belt.png` is drawn first; everything else lies on it. Keep the insides of the slots plain: items, spell icons, cooldowns and keys are drawn there. The ends of the belt (12 px on each side) lie under the orb frames. The belt may reach beyond its place on every side: above it is a crown (see "offsets"), at the sides it disappears under the frames, below it is cut off by the screen edge. In Creative mode there are no orbs, so the belt is cut at the width of its place (the crown stays).
+
+### Flat belt
+
+Without Spell Engine there is no skill row, and the HUD uses `belt_flat.png`: the belt without its rows 8 to 30. Cut the rows out of your `belt.png`, so the sides look the same above and below. A theme with its own `belt.png` should always have its own `belt_flat.png` too; otherwise the flat belt comes from the fallback and does not match.
+
+### Orb frame
+
+![The orb frame: glass, claw zone and groove angles](https://raw.githubusercontent.com/Drehverschluss/Hudscope/main/theme-kit/templates/Hudscope-Orb-Frame-Angles.png)
+
+- Box 81 x 81; the middle of the orb is the middle of pixel 40,40 of the box. Distances from there to pixel middles.
+- Glass: r < 27.5 must be fully transparent above the claw zone; the claw zone starts 5 rows below the middle (box rows 45 and lower), claws may reach into the glass there.
+- Groove: r 31.5 to 35.5 on the outer side (left frame: left; 0 degrees = straight down, 90 = outwards, 180 = straight up) must be fully transparent between `groove.from` and `groove.to`. Default 55 to 175 (Forge).
+- Belt box relative to the frame box: the frame box is at -69,-14 of the belt box (left), 320,-14 (right); the frames cover the belt ends.
+
+- The liquid, the bubbles, the frost in the glass, the steam and the fill of the groove are drawn by the code under the frame. Everything that must show through has to be **fully** transparent: one half-transparent pixel in the glass is enough for a warning.
+- The claws may reach into the glass from 5 rows below the middle on (the lower part of the glass).
+- The groove may be covered by decorations at its ends. Set `groove.from` and `groove.to` to the visible part: the bar then fills exactly between the visible ends. Read the angles from the picture above (the template `Hudscope-Orb-Frame-Angles.png` is in 8x).
+- **Right frame:** by default the left frame mirrored. A right frame of its own: `"orbFrame": { "right": "orb_frame_right" }` and `orb_frame_right.png` with the same size; it sits where the mirror image would be, and the groove is checked on its right side.
+
+## offsets and pictures larger than their place
+
+![Pictures larger than their place](https://raw.githubusercontent.com/Drehverschluss/Hudscope/main/theme-kit/templates/Hudscope-Theme-Offsets.png)
+
+Every graphic has a fixed **place** in the HUD (the sizes in "All files"). The picture may be larger, for decorations: gems on the shield, a crown on the cast bar, horns, lanterns. The offset says where the place is in the picture: `x` and `y` are 0 or less, the top left corner of the place is `-x` pixels right of and `-y` pixels below the top left corner of the picture, and the whole place must be inside the picture. Without an offset the place is in the middle of the picture (with an odd difference one pixel more to the left or top).
+
+**What lies behind and what in front.** Everything of a picture that is outside its place is drawn right after the belt, behind everything else on it. So a decoration never covers an item, an icon, a cooldown, a number or a key, also not those of the neighbouring place. The places themselves are drawn where they always were. Effect frames are drawn with the effects, in one piece.
+
+**What moves.**
+
+- **Item name and action bar:** they stay 10 GUI pixels above the highest crown. Counted as crown: `belt.png` above the belt, and what the divider, the skill frames, the selection, the socket corners, the shield and the medallion have above the top of the belt (the shield and the medallion not in Creative). The crown of the cast bar always counts, also when you are not casting, so the item name never jumps. With Forge the item name is 26 GUI pixels above the belt, so a crown of up to 16 pixels on the belt (or 4 pixels on the cast bar) changes nothing. Messages while casting move up with it.
+- **Beside the cast bar:** the artifacts on cooldown (with the attack indicator and the Cold Sweat readout on their line) move out by what the cast bar has on the left, the class resources by what it has on the right, each at most 20 pixels; the rest overlaps.
+- **Effects above the orbs** start one pixel above the frame and its decoration.
+- **Effects beside the orbs** move out by what the frame has on its outer side, as far as the screen allows.
+- **Effect frames:** the block of effects grows with the frame. Gap between two places = 24 + what the frame has on the left + on the right, row = 24 + above + below. The block is 3 places wide. Effects beside the orbs need 2 x (239 + block width + 1) GUI pixels of screen width, otherwise they go above the orbs. With Forge's frames (block 72) that is 624: beside the orbs at GUI 2 and 3 on a 1920 screen, above them at GUI 4. Frames with 6 pixels more on each side make the block 108 wide and need 696: then the effects are above the orbs already at GUI 3 (640).
+- **The chat** moves up with the effects when it would cover them.
+- Shield, medallion, divider, selection, skill frames and socket corners never move; only the texts above the belt do.
+
+**Decorations off.** With *Decorations* off in the config (`theme.decorations: false`) every picture is cut to its place: no crown, no overhang, and nothing moves. Your theme should still look good like that.
+
+## Groups and checked areas
+
+**Groups** are pictures drawn on top of each other. They must have the same size and the same offset:
+
+- `armor_shield` and `armor_shield_tough`
+- `effect_frame` and `effect_frame_tint`
+- `level_medallion`, `level_medallion_ring`, `level_medallion_fill` and `level_medallion_fill_top`
+
+If one of them differs, the **whole group** comes from the fallback, with a warning. That also happens if you leave one out and the one of the fallback does not fit: a large shield needs its own toughness picture too.
+
+**Checked areas** are where the code draws under or into a picture: the skill icon under `skill_frame` and `skill_frame_empty`, the item in the window of `hotbar_selection`, the rarity background under `hotbar_socket_corners`, the effect icon under `effect_frame_tint`. Pixels there give a warning, the picture is used anyway. 3 x 3 pixels in each corner of such an area may be covered (rivets, corner pieces). The cast bar, the medallion and `effect_frame` are not checked: the code draws on top of them.
+
+**Fallback chain.** A missing graphic comes from the fallback theme; if that one does not have it either, from its fallback, and at the end from Forge. A fallback that is not loaded, or fallbacks that go round in a circle, end at Forge with a warning. Colors you do not set come along the same chain.
+
+## Tints and colors
+
+The code tints some graphics: it multiplies every pixel with a color, so white becomes the color, grey a darker shade of it and black stays black. **Draw tinted parts in greyscale** with a light rim.
+
+- `skill_frame`: by where the spell comes from (weapon, spell book, relic, armor). `skill_frame_empty` is not tinted.
+- `effect_frame_tint`: good, harmful or neutral; for effects of beacons and conduits paler. `effect_frame` below it is not tinted.
+- Medallion: `level_medallion_ring`, `_fill` and `_fill_top` are not drawn as pictures. Their pixels appear one by one (the ring clockwise from the top, the fill from the bottom in rows 5 to 20). Each pixel is drawn fully opaque in its own color, so use opaque pixels only. XP is green in every built-in theme.
+
+| Where | Color |
+|---|---|
+| skill_frame: class | `#B478FF` |
+| skill_frame: weapon | `#6EA5FF` |
+| skill_frame: relic | `#F0C864` |
+| skill_frame: armor | `#D7DCE6` |
+| skill_frame: unknown | `#B4AA9C` |
+| effect_frame_tint: good | `#7ED957` |
+| effect_frame_tint: bad | `#FF6A5A` |
+| effect_frame_tint: neutral | `#B4B8C0` |
+| effect_frame_tint: beacon/conduit | the color above mixed 55 % with #5F5B64 |
+| overlays glow | #FF8A2A, towards #FF3A1E when hurt by heat |
+| overlays lava | white (own colors), towards #FF7060 when hurt by heat |
+
+A tint multiplies: white becomes the tint color, grey a darker shade of it, black stays black. Draw tinted parts in greyscale.
+
+### Colors
+
+A key the theme does not set takes the value of its fallback theme (and its fallback ...), at the end the one of Forge.
+
+| Key | Forge | What |
+|---|---|---|
+| `grooveEmpty` | `#221915` | empty groove around the orbs |
+| `armorText` | `#FFFFFF` | number in the armor shield |
+| `levelText` | `#80FF20` | level in the medallion (`xp.medallion = RING` and `xp.style = BAR`) |
+| `levelTextFilled` | `#FFFFFF` | level on the green fill of the medallion |
+| `levelOutlineFilled` | `#0C080A` | its outline |
+| `textOutline` | `#0E080E` | outline of all other numbers on the belt and of the pixel font |
+| `keyText` | `#E6DCC8` | keys of the spells, remaining time of class resources |
+| `smallText` | `#FFFFFF` | small numbers: "+N", remaining time of effects, key for rolling |
+| `effectLevelText` | `#FFE08A` | level of an effect |
+| `cooldownVeil` | `#98080410` | veil over a skill or an artifact on cooldown (with alpha) |
+| `effectBarEmpty` | `#0E080E` | empty part of the time bar of an effect |
+
+The colors of the liquids, of XP, of the skill origins and of good and harmful effects carry a meaning and are the same in every theme.
+
+## Cold Sweat overlays
+
+With [Cold Sweat](https://www.curseforge.com/minecraft/mc-mods/cold-sweat), frost, icicles, soot, glow and lava creep over the frames and the belt. These effects are pictures in the folder `overlays/` of the theme. **They are optional:** without them the frames and the belt show nothing, there is no warning, and the inside of the orbs (rime, ice crystals, the ice lid, boiling and steam) still reacts to cold and heat.
+
+| File | Size | Stages | Tinted | Drawn |
+|---|---|---|---|---|
+| `overlays/orb_frame_frost.png` | as wide as `orb_frame.png`, as high | 1 | no | over the frame (the right frame: mirrored, or `overlays/<right>_frost.png`) |
+| `overlays/orb_frame_icicles.png` | as wide as `orb_frame.png`, as high | 1 | no | over the frame (the right frame: mirrored, or `overlays/<right>_icicles.png`) |
+| `overlays/orb_frame_soot.png` | as wide as `orb_frame.png`, as high | 1 | no | over the frame (the right frame: mirrored, or `overlays/<right>_soot.png`) |
+| `overlays/orb_frame_glow.png` | as wide as `orb_frame.png`, as high | 1 | yes: greyscale, tinted #FF8A2A, towards #FF3A1E when hurt by heat | over the frame (the right frame: mirrored, or `overlays/<right>_glow.png`) |
+| `overlays/orb_frame_lava.png` | as wide as `orb_frame.png`, as high | 1 | lightly: white (own colors), towards #FF7060 when hurt by heat | over the frame (the right frame: mirrored, or `overlays/<right>_lava.png`) |
+| `overlays/belt_frost.png` | as wide as `belt.png`, 10 times as high | 10 | no | over the belt; left half after the left orb, right half after the right orb |
+| `overlays/belt_soot.png` | as wide as `belt.png`, 10 times as high | 10 | no | over the belt; left half after the left orb, right half after the right orb |
+| `overlays/belt_glow.png` | as wide as `belt.png`, 10 times as high | 10 | yes: greyscale, tinted #FF8A2A, towards #FF3A1E when hurt by heat | over the belt; left half after the left orb, right half after the right orb |
+| `overlays/belt_lava.png` | as wide as `belt.png`, 10 times as high | 10 | lightly: white (own colors), towards #FF7060 when hurt by heat | over the belt; left half after the left orb, right half after the right orb |
+| `overlays/belt_icicles.png` | as wide as `belt.png`, 10 times as high | 10 | no | over the belt; left half after the left orb, right half after the right orb |
+| `overlays/belt_flat_frost.png` | as wide as `belt_flat.png`, 10 times as high | 10 | no | over the belt; left half after the left orb, right half after the right orb |
+| `overlays/belt_flat_soot.png` | as wide as `belt_flat.png`, 10 times as high | 10 | no | over the belt; left half after the left orb, right half after the right orb |
+| `overlays/belt_flat_glow.png` | as wide as `belt_flat.png`, 10 times as high | 10 | yes: greyscale, tinted #FF8A2A, towards #FF3A1E when hurt by heat | over the belt; left half after the left orb, right half after the right orb |
+| `overlays/belt_flat_lava.png` | as wide as `belt_flat.png`, 10 times as high | 10 | lightly: white (own colors), towards #FF7060 when hurt by heat | over the belt; left half after the left orb, right half after the right orb |
+| `overlays/belt_flat_icicles.png` | as wide as `belt_flat.png`, 10 times as high | 10 | no | over the belt; left half after the left orb, right half after the right orb |
+
+Order of the frame overlays: soot, glow, lava, frost, icicles. Order on the belt: frost, soot, glow, lava, icicles. An overlay lies exactly on its canvas picture (same size, same offset). The 10 stages of a belt overlay are one below the other, each as high as the belt picture; stage 1 is the weakest, the HUD fades from one to the next. Overlays always come from the theme of their canvas and from the same resource pack as the canvas picture, never from a fallback; missing ones mean no effect there, without a warning. So a pack that replaces only the belt or the orb frame of a theme shows no Cold Sweat effects on it unless it brings the matching overlays too. The inside of the orbs (frost, ice lid, boiling, steam) is drawn by the code in every theme.
+
+- The templates contain the overlays of Forge with guides (one box per stage, the middle of the belt marked).
+- A stage does not have to reach further than the one before: in the built-in themes the lava stops where the stone ends.
+- **Overlays only count if they come from the same resource pack as the picture they lie on.** If a pack replaces only the belt of a theme, the overlays of that theme are not used on it (see "Common mistakes").
+
+## Replacing a graphic of a built-in theme
+
+A resource pack can replace single graphics of a built-in theme: put a file with the same name in `assets/hudscope/hudscope_themes/<theme>/`, for example `assets/hudscope/hudscope_themes/forge/hotbar_selection.png` (the example pack does that). Every theme that takes that graphic from Forge gets yours too.
+
+- Same size as the original: nothing else to do. Another size: also copy the `theme.json` of that theme into your pack and set the offset.
+- The Cold Sweat overlays of the theme are not used on a canvas you replace (they belong to the old picture). Copy the matching overlays from the templates into your pack, or draw new ones, if you want to keep them.
+- **Resource packs for Hudscope before 0.3.0** replaced files in `assets/hudscope/textures/gui/hud/` or `textures/gui/sprites/hud/`. These folders are no longer used: move the files to `assets/hudscope/hudscope_themes/forge/` with the same names (the overlays to `overlays/`).
+
+## Testing
+
+1. Turn your pack on and choose your theme in the config screen. F3+T reads changed pictures and the `theme.json` again at once.
+2. `/hudscope themes`: your theme in green without warnings is fine; in gold with its warnings; in red if it could not be loaded.
+3. Look at it at GUI scale 2, 3 and 4, with and without Spell Engine (flat belt), in Creative mode, with *Decorations* off, while casting, with effects beside and above the orbs (the *Example Effects* button of the config screen helps), and with Cold Sweat at `/temp set @s -120` and `120` if you made overlays.
+
+### Messages in the log
+
+Every message starts with `Hudscope theme <id>:` in `logs/latest.log` and is listed under the theme in `/hudscope themes`.
+
+| Message | What to do |
+|---|---|
+| `theme.json cannot be read (...), the theme is not loaded` | The file is no valid JSON: a comma too many or too few, quotes missing |
+| `theme.json is not a JSON object, the theme is not loaded` | The file must start with `{` |
+| `theme.json has "format": ..., this Hudscope knows only 1; the theme is not loaded` | Set `"format": 1` |
+| `theme.json has "scale": ..., this Hudscope only draws themes with scale 1; the theme is not loaded` | Remove `scale` |
+| `theme.json: unknown keys [...]` | A typo in a key, or a key of a newer Hudscope. The theme loads |
+| `theme.json: "belt" has unknown keys [...] (known: x, y)` | A typo inside an object (`belt`, `beltFlat`, `orbFrame`, `groove`, an entry of `offsets`) |
+| `theme.json: "...": ... needs whole numbers "x" and "y"` | Offsets are whole numbers |
+| `theme.json: "...": ... is not a text` | `name`, `author`, `fallback` and `orbFrame.right` are texts in quotes |
+| `theme.json: "groove": ... needs "from" and "to" in degrees, 0 <= from < to <= 180; using 55 to 175` | Fix the angles |
+| `theme.json: "fallback": ... is not a theme id, using hudscope:forge` | Write it as `namespace:id` |
+| `theme.json: orbFrame.right = "..." is neither "mirror" nor a file name, using the mirror image` | `"mirror"` or a file name in lower case |
+| `theme.json: "offsets" has "...", which is no graphic of a theme; ignored` | A typo in a file name (see "All files") |
+| `theme.json: "offsets" has "belt": belt, flat belt and orb frame take their offset from "belt", "beltFlat" and "orbFrame"; ignored` | Use these keys instead |
+| `theme.json: "offsets" has "...", but the theme has no ....png; that offset is not used` | The picture is missing or has another name |
+| `theme.json: colors.... = ... is not a colour (#RRGGBB or #AARRGGBB)` / `unknown colours [...]` / `"colors" is not an object` | Fix the colors (see "Colors") |
+| `....png is ... x ..., smaller than its place of ... x ...; using the one of ...` | The picture must be at least as large as its place |
+| `....png is ... x ... with its place at ...,... (...); the whole place of ... x ... must be inside the picture; using the one of ...` | Fix the offset, or give one (without it the place is in the middle) |
+| `orb_frame.png covers the liquid: ... pixel(s) in the glass above the claws ..., first at ...; ... pixel(s) in the groove (r 31.5 to 35.5, ... to ... degrees), first at ... (box coordinates); they must be fully transparent; using the one of ...` | Make the glass and the groove fully transparent (the first pixel is given in coordinates of the 81 x 81 place), or narrow `groove` |
+| `....png covers the skill icon: ... pixel(s) in the 18 x 16 at 3,4 of its place (only 3 x 3 in each corner may be covered), first at ...; used anyway` | Likewise for the item in the selection, the rarity background and the effect icon: clear that area |
+| `....png ..., ....png ... are drawn on top of each other and must have the same size and the same place; using all of them from ...` | Give every picture of the group the same size and offset |
+| `....png cannot be read (...); using the one of ...` | Not a PNG, or a broken one |
+| `overlays/....png is ... x ..., must be ... x ... (as wide as its graphic, ... times as high); no ... effect` | The overlay must match its canvas picture exactly |
+| `overlays/....png cannot be read (...); no ... effect` | Not a PNG, or a broken one |
+| `....png (orbFrame.right) is missing, using the mirror image` | The right frame named in `orbFrame.right` is not there |
+| `its fallback ... is not loaded, using hudscope:forge` | The fallback theme is missing (its pack is off?) |
+| `the fallbacks go round in a circle (... -> ...), using hudscope:forge` | Two themes name each other as fallback |
+
+Not about a single theme:
+
+- `Hudscope: ... is not in a folder assets/<namespace>/hudscope_themes/<id>/ directly, ignored` – the `theme.json` is too deep in the folders.
+- `Hudscope config ...: the theme ... is not loaded (...), showing Forge`, and a yellow line in the chat – the config names a theme that does not exist: a typo in the id, or the pack is off.
+
+## Common mistakes
+
+- **Only the belt or the orb frame of a built-in theme replaced, for example recolored: the Cold Sweat effects on it are gone.** That is on purpose: the frost and lava of the old picture would sit at the wrong places. To keep them, copy the matching overlays from the templates (for Forge) into your pack, next to your picture.
+- **Half-transparent pixels in the glass or the groove**, often from soft brushes or scaling down: they cover the liquid. Use hard pixels at 1x.
+- **A larger picture without an offset:** the place is then in the middle of the picture. That is right for a frame with gems all around, but not for a crown on top.
+- **A colored skill frame or effect tint:** the code multiplies it with its color, the result is muddy. Draw them in greyscale.
+- **Shield or medallion with a decoration, but not its partners:** the group does not fit, and all of it comes from the fallback.
+- **A theme with its own belt but without `belt_flat.png`:** the flat belt (without Spell Engine) comes from the fallback and does not match.
+- **Decorations that only look good with the crown:** check your theme with *Decorations* off.
+- **The namespace `hudscope`** for your own theme: it works, but another pack can overwrite it. Use your own.
+
+## Using a theme in a modpack
+
+Put the theme in a resource pack that is on by default, and set it as the default in your `config/hudscope/client.json`, or give it to one dimension:
+
+```json
+{ "theme": { "default": "mypack:ruins", "dimensions": { "minecraft:the_nether": "hudscope:nether_fortress", "minecraft:the_end": "hudscope:end", "mypack:dungeon": "mypack:ruins" } } }
+```
+
+See also [For pack makers](For-Pack-Makers).

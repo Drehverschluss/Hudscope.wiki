@@ -47,6 +47,19 @@ Settings that do nothing at the moment are greyed out, and their tooltip tells y
 |---|---|---|
 | `toughnessFull` | `12` | Armor toughness at which the shield is completely dark (1 to 1000; the slider goes up to 40) |
 
+### theme
+
+How the themes look and how they switch: [[Themes]].
+
+| Option | Default | Meaning |
+|---|---|---|
+| `default` | `hudscope:forge` | The theme of the HUD, as a theme id. Built in: `hudscope:forge`, `hudscope:nether_fortress`, `hudscope:archwood`, `hudscope:arcane`, `hudscope:deepslate_diamond`, `hudscope:deepslate_ores`, `hudscope:geode`, `hudscope:end`; resource packs can add more. A theme that is not loaded shows Forge |
+| `byDimension` | `true` | In a dimension listed in `dimensions` the HUD shows its theme, elsewhere the default one. `false`: always the default theme |
+| `dimensions` | Nether: `hudscope:nether_fortress`, End: `hudscope:end` | Pairs `"dimension id": "theme id"`, also for dimensions of other mods. Unknown dimensions and themes are kept |
+| `decorations` | `true` | Decorations of a theme beyond the belt and the orbs (battlements, lanterns, crowns). `false`: every graphic is cut to its place |
+
+In the config screen *Theme* is a button that switches through the loaded themes, and *Themes of Dimensions* is a text field with the pairs `dimension = theme`, separated by commas; Tab completes a dimension or a theme.
+
 ### xp
 
 | Option | Default | Meaning |
@@ -104,5 +117,6 @@ Only with Cold Sweat; without it the options are greyed out in the config screen
 |---|---|
 | `/hudscope config` | opens the config screen |
 | `/hudscope reload` | reads `client.json` and `class_resources.json` again |
+| `/hudscope themes` | lists every theme found with its author, the resource pack it comes from and the warnings of the last resource load (also in the log), see [[Themes]] |
 
-Both run on your client only, so they work on servers without Hudscope too.
+All of them run on your client only, so they work on servers without Hudscope too.

@@ -1,5 +1,7 @@
 # The HUD
 
+The pictures on this page show the theme Forge. Seven more themes change how the belt, the orb frames and the slots look, but not where anything is: see [[Themes]].
+
 - [Orbs](#orbs)
 - [Belt](#belt)
 - [Experience](#experience)

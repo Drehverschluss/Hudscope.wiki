@@ -20,6 +20,16 @@ The easiest way: set everything in the config screen, then copy the files. A fil
 
 Players can change the settings in game. If a pack update should not overwrite their choice, ship the files with a mod that copies default configs only once.
 
+## Themes
+
+- **Choose the theme of your pack:** set `theme.default` in your default `client.json`, and the themes of dimensions in `theme.dimensions`, also for dimensions of other mods. See [[Themes]].
+- **Your own theme:** put it in a resource pack that is on by default. Every file, the `theme.json`, templates and an example pack: [Creating a theme](Creating-a-theme).
+- **Check it:** `/hudscope themes` lists every theme with the warnings of the last resource load.
+
+```json
+{ "theme": { "default": "mypack:ruins", "dimensions": { "minecraft:the_nether": "hudscope:nether_fortress", "minecraft:the_end": "hudscope:end" } } }
+```
+
 ## Class resources
 
 A class resource is a status effect whose level counts stacks. Hudscope shows it next to the cast bar with its icon and the stacks, and takes it out of the other effects.
@@ -90,3 +100,4 @@ With Minecraft's default chat width, the chat would cover the left orb at common
 1. Look at the HUD with GUI scale 2, 3 and 4.
 2. Ride a horse, glide, dive, cast and roll once.
 3. Search `logs/latest.log` for "Hudscope": the line `Hudscope integrations:` lists the mods it found, and corrected config values are logged there too.
+4. Run `/hudscope themes`: every theme of your pack is listed with "no warnings".

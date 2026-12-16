@@ -7,9 +7,11 @@
 - [The HUD](The-HUD)
 - [[Integrations]]
 - [[Configuration]]
+- [[Themes]]
 
 **Customizing**
 - [For pack makers](For-Pack-Makers)
+- [Creating a theme](Creating-a-theme)
 
 **Reference**
 - [[Compatibility]]

@@ -57,6 +57,24 @@ In the cold Cold Sweat freezes part of your health, and it does not heal until y
 **Where is Cold Sweat's temperature icon?**
 To the left above the belt. With a thermometer in your hotbar you also see the numbers.
 
+**How do I change the look of the HUD?**
+Choose one of the eight themes in the settings, section *Theme*. See [[Themes]].
+
+**Why does my HUD look different in the Nether or the End?**
+By default the HUD shows Nether Fortress in the Nether and End in the End. Turn off *Theme by Dimension* or change the pairs in *Themes of Dimensions*.
+
+**A yellow chat line says that a theme is not loaded.**
+The config names a theme that does not exist, for example because its resource pack is off or the id has a typo. The HUD shows Forge until you fix it; `/hudscope themes` lists the themes that are there.
+
+**Something sticks out over my HUD in some themes.**
+Those are the decorations of the theme. They never cover items or numbers; turn off *Decorations* if you prefer the HUD without them.
+
+**Can I make my own theme?**
+Yes, in a resource pack. See [Creating a theme](Creating-a-theme).
+
+**My old resource pack for Hudscope does not work any more.**
+Since 0.3.0 the graphics are in `assets/hudscope/hudscope_themes/forge/`. Move the files there with the same names, see [Creating a theme](Creating-a-theme#replacing-a-graphic-of-a-built-in-theme).
+
 **Can I use it in my modpack?**
 Yes. See [For pack makers](For-Pack-Makers).
 
