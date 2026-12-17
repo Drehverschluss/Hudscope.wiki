@@ -10,13 +10,16 @@ Hudscope by Drehverschluss, licensed under the [MIT License](https://github.com/
 
 Theme designs: The Floofy Poofy designed the looks the themes are based on and allowed me to use them.
 
-The themes Nether Fortress, Archwood, Arcane Purple-Gold, Deepslate with Diamond, Deepslate with Ores, Geode and End are made from these designs: I brought the belts and orb frames to Hudscope's layout at one texture pixel per GUI pixel and made the parts the designs did not have (slots, frames, shield, medallion, cast bar, dividers) and the Cold Sweat overlays in their colors and shapes. For Archwood, The Floofy Poofy also drew a sheet of parts; the selection frame, the wreath of the level medallion and the cast bar come from it.
+The themes Nether Fortress, Archwood, Arcane Purple-Gold, Deepslate with Diamond, Deepslate with Ores, Geode and End are made from these designs, in two versions, and the permission covers both:
 
-*Since 0.4.0:* the HD versions in the resource pack "Hudscope HD Themes" are made from the original pictures by The Floofy Poofy, who allowed them too: the belts and orb frames in four times the resolution, the shield and medallion of Archwood from the sheet of parts, and for the other six themes a shield in the shape of the Archwood one in their colors and a medallion made from their orb frame.
+- **Built in, in high resolution** (*since 0.4.0*): I brought the belts and orb frames of the original pictures to Hudscope's layout in four times the resolution. The shield and medallion of Archwood come from its sheet of parts; the other six themes have a shield in the shape of the Archwood one in their colors and a medallion made from their orb frame.
+- **Pixel art, in the built-in resource pack "Hudscope Pixel Themes"** (the look of 0.3): the same belts and orb frames at one texture pixel per GUI pixel, with a shield and a medallion in the shapes of Forge in their colors.
+
+For both I made the parts the designs did not have (slots, frames, cast bar, dividers) and the Cold Sweat overlays in their colors and shapes. For Archwood, The Floofy Poofy also drew a sheet of parts; the selection frame, the wreath of the level medallion and the cast bar come from it.
 
 ## Assets
 
-- The textures of the theme Forge (also the frost, icicles, soot and glow on the frames and the belt) and the mod logo were made for Hudscope. The frame and magnifying glass of the logo are the same as in the logos of my mods Perilscope, Gearscope, Packscope and Statscope.
+- The textures of the theme Forge (also the frost, icicles, soot and glow on the frames and the belt) and the mod logo were made for Hudscope. The frame and magnifying glass of the logo are the same as in the logos of my mods Perilscope, Gearscope, Packscope and Statscope. The icon of the built-in pack "Hudscope Pixel Themes" is made from the logo.
 - The theme kit (templates and the example resource pack "Hudscope Example Theme") is made from the theme Forge and is under the MIT license like the rest of the repository.
 - Hudscope ships no textures, fonts or other files of other mods, resource packs or games.
 

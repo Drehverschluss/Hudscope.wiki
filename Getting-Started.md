@@ -36,6 +36,10 @@ With NeoForge only, you get the health orb, a hunger orb and a lower belt withou
 
 Open the settings from the mod list, with `/hudscope config`, or bind *Open settings* under *Options → Controls → Hudscope*. In a world you see every change on your HUD at once. See [[Configuration]].
 
+To move parts of the HUD, open the layout editor: the *Edit Layout* button in the settings or `/hudscope layout`. See [[Layout]].
+
+Prefer the pixel look of the themes? Switch on *Hudscope Pixel Themes* under *Options → Resource Packs*. See [[Themes]].
+
 ## Back to the vanilla HUD
 
 Turn off *Hudscope HUD* in the settings. The vanilla HUD and the displays of the other mods are back at once.

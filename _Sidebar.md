@@ -7,6 +7,7 @@
 - [The HUD](The-HUD)
 - [[Integrations]]
 - [[Configuration]]
+- [[Layout]]
 - [[Themes]]
 
 **Customizing**

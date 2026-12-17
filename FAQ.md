@@ -12,8 +12,17 @@ In the groove on the outside of the health orb, or in the right orb if you have 
 **Where is my XP bar?**
 The medallion with your level fills up from below. If you prefer a bar, set *XP Display* to *Bar* in the settings.
 
-**Can I move the HUD or make it smaller?**
-No, the layout is fixed and follows Minecraft's GUI scale. You can choose where the status effects are.
+**Can I move the HUD or parts of it?**
+Yes, *since 0.4.0* with the layout editor: the *Edit Layout* button in the config screen or `/hudscope layout`. Drag the parts, detach them from the belt or hide them. See [[Layout]].
+
+**Can I make the HUD smaller?**
+No, it follows Minecraft's GUI scale and has no scale of its own.
+
+**I moved the belt to the side and the whole HUD got smaller.**
+The belt with everything attached to it no longer fits on the screen. Move it back a little, or detach the belt in the editor (right click) to move it further. See [Layout](Layout#when-the-hud-gets-smaller).
+
+**How do I get the default layout back?**
+*Reset All* in the layout editor (click twice), or *Defaults* in the config screen.
 
 **Why are my effects above the orbs although I chose "Beside the Orb"?**
 The screen is too narrow at this GUI scale, for example at 1080p with GUI scale 4.
@@ -69,8 +78,11 @@ The config names a theme that does not exist, for example because its resource p
 **Something sticks out over my HUD in some themes.**
 Those are the decorations of the theme. They never cover items or numbers; turn off *Decorations* if you prefer the HUD without them.
 
-**The HUD is huge after I turned on the HD pack.**
-Your Hudscope is older than 0.4.0 and does not know the HD pictures yet. Update Hudscope to 0.4.0 or later, or turn the HD pack off. See [Themes](Themes#hd-pack-since-040).
+**I like the pixel look of 0.3.x better.**
+Switch on the built-in resource pack *Hudscope Pixel Themes* under *Options → Resource Packs*, like Programmer Art. It comes with the mod. See [Themes](Themes#high-resolution-and-the-classic-pixel-look-since-040).
+
+**Do the HD themes need much memory?**
+About 3 MB of graphics memory for each theme you have seen since the last resource reload.
 
 **Can I make my own theme?**
 Yes, in a resource pack. See [Creating a theme](Creating-a-theme).

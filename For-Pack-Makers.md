@@ -20,7 +20,29 @@ The easiest way: set everything in the config screen, then copy the files. A fil
 
 Players can change the settings in game. If a pack update should not overwrite their choice, ship the files with a mod that copies default configs only once.
 
+## Layout
+
+*Since 0.4.0.* Arrange the HUD in the layout editor (`/hudscope layout`), close it with *Done*, and ship the section `layout` of `client.json` with your defaults. It lists only what differs from the default layout and is the same for every theme. Keys and anchors: [Layout](Layout#the-section-layout-in-clientjson).
+
+```json
+{
+  "layout": {
+    "leftOrb": { "anchor": "BOTTOM_LEFT", "x": 16, "y": 0 },
+    "rightOrb": { "anchor": "BOTTOM_RIGHT", "x": -16, "y": 0 }
+  }
+}
+```
+
+- Detached parts keep their distance to their screen edge at every window size and GUI scale, so one layout fits all screens.
+- Keep the belt attached in the middle if your players use GUI scale 3 or 4: moved far to the side, it makes the HUD smaller on narrow screens (see [Layout](Layout#when-the-hud-gets-smaller)).
+
 ## Themes
+
+- **The pixel look by default:** the themes by The Floofy Poofy are HD; their pixel-art versions are the built-in resource pack *Hudscope Pixel Themes*. To switch it on for your players, add its id to `resourcePacks` in your default `options.txt`, at the end of the list (= on top):
+
+```
+resourcePacks:["vanilla","mod_resources","mod/hudscope:resourcepacks/hudscope_pixel_themes"]
+```
 
 - **Choose the theme of your pack:** set `theme.default` in your default `client.json`, and the themes of dimensions in `theme.dimensions`, also for dimensions of other mods. See [[Themes]].
 - **Your own theme:** put it in a resource pack that is on by default. Every file, the `theme.json`, templates and an example pack: [Creating a theme](Creating-a-theme).
@@ -99,5 +121,5 @@ With Minecraft's default chat width, the chat would cover the left orb at common
 
 1. Look at the HUD with GUI scale 2, 3 and 4.
 2. Ride a horse, glide, dive, cast and roll once.
-3. Search `logs/latest.log` for "Hudscope": the line `Hudscope integrations:` lists the mods it found, and corrected config values are logged there too.
+3. Search `logs/latest.log` for "Hudscope": the line `Hudscope integrations:` lists the mods it found, and corrected config values and unknown parts of `layout` are logged there too.
 4. Run `/hudscope themes`: every theme of your pack is listed with "no warnings".

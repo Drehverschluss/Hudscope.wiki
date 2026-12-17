@@ -94,7 +94,7 @@ Good effects are on the left, harmful ones on the right. Neutral effects are on 
 |---|---|---|
 | ![Beside the orbs](https://raw.githubusercontent.com/Drehverschluss/Hudscope/main/docs/images/effects-beside-orbs.png) | ![Above the orbs](https://raw.githubusercontent.com/Drehverschluss/Hudscope/main/docs/images/effects-above-orbs.png) | ![In the corners](https://raw.githubusercontent.com/Drehverschluss/Hudscope/main/docs/images/effects-corners.png) |
 
-You can choose the position for each side separately. If the screen is too narrow for effects beside the orbs, they are shown above them.
+You can choose the position for each side separately. If the screen is too narrow for effects beside the orbs, they are shown above them. In the layout editor you can also drag each block anywhere; its position is then *Free (Editor)* (see [[Layout]]).
 
 ![Frames and remaining time](https://raw.githubusercontent.com/Drehverschluss/Hudscope/main/docs/images/effects-looks.png)
 
@@ -123,7 +123,7 @@ The left groove shows the health of your mount. On mounts that can jump, the jum
 
 ![Creative mode](https://raw.githubusercontent.com/Drehverschluss/Hudscope/main/docs/images/creative.png)
 
-In creative mode there is only the belt, without orbs, armor and level. With Cold Sweat the temperature around you is shown above its left end. Spectator mode shows the vanilla HUD, and F1 hides everything.
+In creative mode there is only the belt, without orbs, armor and level; both ends of the belt are shown in full. With Cold Sweat the temperature around you is shown above its left end. Spectator mode shows the vanilla HUD, and F1 hides everything.
 
 ### Without a mana mod
 
@@ -139,4 +139,4 @@ There is no skill row and the belt is lower.
 
 ### Small windows
 
-The HUD needs 474 GUI pixels in width. If the GUI is narrower, for example at 1366 × 768 with GUI scale 3, the whole HUD is drawn one GUI scale smaller. It always fits and stays sharp.
+The HUD needs 474 GUI pixels in width. If the GUI is narrower, for example at 1366 × 768 with GUI scale 3, the whole HUD is drawn one GUI scale smaller. It always fits and stays sharp. If you moved the belt sideways in the layout editor, it needs more width; see [Layout](Layout#when-the-hud-gets-smaller).

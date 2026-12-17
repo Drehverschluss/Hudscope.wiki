@@ -15,6 +15,7 @@ In a world, every change shows on your real HUD at once. *Done* or Esc saves, *C
 | Button | What it does |
 |---|---|
 | Example Effects | shows 15 example effects instead of your own, so you can try positions and looks. They do nothing and are gone when you close the screen |
+| Edit Layout | in the section *Layout*: opens the layout editor (only in a world), see [[Layout]]. *Cancel* in the config screen keeps what you saved in the editor |
 | Show Only the HUD | hides the settings until you click or press a key |
 | Defaults | sets everything to its default; click twice to confirm |
 | Open class_resources.json | opens the list of class resources in your text editor |
@@ -60,6 +61,10 @@ How the themes look and how they switch: [[Themes]].
 
 In the config screen *Theme* is a button that switches through the loaded themes, and *Themes of Dimensions* is a text field with the pairs `dimension = theme`, separated by commas; Tab completes a dimension or a theme.
 
+### layout
+
+*Since 0.4.0.* Where the parts of the HUD are, written by the layout editor; only the parts that differ from the default are listed. The config screen has no rows for it, only the *Edit Layout* button. The keys, the anchors and an example: [Layout](Layout#the-section-layout-in-clientjson).
+
 ### xp
 
 | Option | Default | Meaning |
@@ -79,7 +84,7 @@ In the config screen *Theme* is a button that switches through the loaded themes
 
 | Option | Default | Meaning |
 |---|---|---|
-| `goodPosition` | `BESIDE_ORB` | Left side: `BESIDE_ORB`, `ABOVE_ORB` or `SCREEN_CORNER` |
+| `goodPosition` | `BESIDE_ORB` | Left side: `BESIDE_ORB`, `ABOVE_ORB`, `SCREEN_CORNER` or `FREE`. `FREE` (*Free (Editor)*, since 0.4.0) is where the layout editor put the block; choosing another value puts it back on its orb |
 | `badPosition` | `BESIDE_ORB` | The same for the right side |
 | `frame` | `COLORED` | `COLORED` (3 effects per row) or `NONE` (4 per row) |
 | `time` | `BAR` | Remaining time: `BAR`, `TEXT` (number) or `NONE` |
@@ -116,7 +121,10 @@ Only with Cold Sweat; without it the options are greyed out in the config screen
 | Command | What it does |
 |---|---|
 | `/hudscope config` | opens the config screen |
+| `/hudscope layout` | opens the layout editor (*since 0.4.0*) |
 | `/hudscope reload` | reads `client.json` and `class_resources.json` again |
 | `/hudscope themes` | lists every theme found with its author, the resource pack it comes from and the warnings of the last resource load (also in the log); *since 0.4.0* also its pictures with a higher resolution ("higher resolution: ..."), see [[Themes]] |
+
+**Keys** (*Options → Controls → Hudscope*, none bound by default): *Open settings* opens the config screen, *Edit layout* (*since 0.4.0*) the layout editor.
 
 All of them run on your client only, so they work on servers without Hudscope too.

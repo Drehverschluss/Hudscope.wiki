@@ -1,6 +1,6 @@
 # Known limitations
 
-- **Fixed layout.** There is no editor to move or resize parts of the HUD. Only the status effects have a choice of positions.
+- **Parts can be moved, but not resized** (see [[Layout]]). The roll charges stay in the belt.
 - **No scale of its own.** The HUD follows Minecraft's GUI scale. In a narrow GUI it is drawn one step smaller; in the small default window (854 × 480) that makes it very small.
 - **Little testing with shader packs and on multiplayer servers.**
 - **HUD parts of mods Hudscope does not know** may overlap. Hide them with `hiddenLayers` (see [For pack makers](For-Pack-Makers#hiding-hud-parts-of-other-mods)) or move them in their own config.

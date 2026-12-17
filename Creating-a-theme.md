@@ -273,9 +273,9 @@ Order of the frame overlays: soot, glow, lava, frost, icicles. Order on the belt
 
 ## Higher resolution (since 0.4.0)
 
-![Archwood built in and with the HD pack](https://raw.githubusercontent.com/Drehverschluss/Hudscope/main/docs/images/theme-hd-comparison.png)
+![Archwood as pixel art and in high resolution](https://raw.githubusercontent.com/Drehverschluss/Hudscope/main/docs/images/theme-hd-comparison.png)
 
-A picture may have more pixels than its size in GUI pixels: at **scale** s, s x s pixels of the picture make one GUI pixel. The HUD keeps its layout; only the picture gets finer. That is how the HD pack draws the themes of The Floofy Poofy (see [[Themes]]).
+A picture may have more pixels than its size in GUI pixels: at **scale** s, s x s pixels of the picture make one GUI pixel. The HUD keeps its layout; only the picture gets finer. That is how the seven built-in themes by The Floofy Poofy are drawn since 0.4.0 (see [[Themes]]).
 
 **Hudscope up to 0.3.1 does not know this.** It draws an HD picture with one picture pixel per GUI pixel, so the HUD becomes huge (four times as large at scale 4). Write "Needs Hudscope 0.4.0 or later" into the description of your pack.
 
@@ -293,9 +293,9 @@ assets/mypack/hudscope_themes/ruins/belt.png.mcmeta
 ```
 
 - `scale` is a whole number from 1 to 8. The section `hudscope` does not bother Minecraft; the same file may hold other sections.
-- Minecraft always reads the `.png.mcmeta` from the same resource pack as the picture. A picture and its scale can never come from two packs: turn the pack off, and both are gone.
+- Minecraft reads the `.png.mcmeta` of a picture from the resource pack of the picture or from a pack above it, never from a pack below it. So the `.png.mcmeta` next to a built-in HD picture does not count for your 1:1 picture with the same name: without a `.png.mcmeta` of its own it has scale 1. Turn your pack off, and picture and scale are gone together.
 - **The `scale` of the `theme.json`** is the default for every picture of the theme that comes from the same resource pack as the `theme.json` and has no `.png.mcmeta`. A theme drawn completely at scale 4 needs one line, `"scale": 4`. A `.png.mcmeta` always wins, also with `"scale": 1`.
-- A pack that only replaces graphics of a built-in theme (no `theme.json` of its own) gives each picture its `.png.mcmeta`.
+- A pack that only replaces graphics of a built-in theme (no `theme.json` of its own) gives each HD picture its `.png.mcmeta`; 1:1 pictures need none.
 - Pictures from other packs or from the fallback theme keep their own scale. 1:1 and HD pictures can be mixed in one theme.
 
 ### Sizes
@@ -325,12 +325,12 @@ Every check works on GUI pixels; a pixel of the picture counts for the GUI pixel
 - Pictures with a scale above 1 are drawn smoothly: scaled down with mipmaps, so they stay sharp when the GUI scale has fewer screen pixels per GUI pixel than the picture. Pictures with scale 1 are drawn pixel by pixel as before.
 - Hudscope moves the colors of the edges into the transparent pixels around them, so soft edges get no dark or light seams. You do not have to do anything for that.
 - **Recommended: scale 4.** At GUI scale 4 one picture pixel is one screen pixel, at GUI scale 2 exactly two picture pixels make one screen pixel, and at no usual GUI scale is a picture enlarged. Scale 2 or 3 looks the same at GUI scale 2, but gets soft at GUI scale 4 (1440p and 4K screens). Above 4 the pictures only cost more memory.
-- **Memory:** a picture needs width x height x 4 bytes of graphics memory, and a third more for its mipmaps; only while its theme is shown. The HD Archwood (belt, flat belt, orb frame, shield, toughness and medallion at scale 4) needs about 4.8 MB. Scale 8 needs four times as much as scale 4.
+- **Memory:** a picture needs width x height x 4 bytes of graphics memory, and a third more for its mipmaps. It is made the first time its theme is drawn and kept until resources are reloaded, so switching between themes costs nothing. The built-in HD Archwood (belt, flat belt, orb frame, shield, toughness and medallion at scale 4) needs about 4.8 MB. Scale 8 needs four times as much as scale 4.
 
 ### Parts with rules of their own
 
 - **Ring and fill of the level medallion** (`level_medallion_ring`, `_fill`, `_fill_top`) are not drawn as pictures: their pixels appear one by one. They must have **scale 1**, otherwise that picture comes from the fallback (and the whole medallion group, if the fallback's picture does not fit the others). `level_medallion.png` itself may have a higher scale. As a group, all four must have the same size in GUI pixels and the same offset. If your `theme.json` has `"scale": 4`, give these three a `.png.mcmeta` with `"scale": 1`.
-- **Cold Sweat overlays** may have a scale of their own. They must be exactly as large as their canvas in GUI pixels (as wide, 10 times as high on the belt). An HD canvas can take 1:1 overlays; that is what the HD pack does. HD overlays of the belt are very large (10 stages), and 1:1 is fine for frost and lava.
+- **Cold Sweat overlays** may have a scale of their own. They must be exactly as large as their canvas in GUI pixels (as wide, 10 times as high on the belt). An HD canvas can take 1:1 overlays; that is what the built-in themes do. HD overlays of the belt are very large (10 stages), and 1:1 is fine for frost and lava.
 
 ### Ornaments in front of the groove: grooveCovered
 
@@ -351,7 +351,9 @@ Some frames have a gem, a banner or a claw lying over the groove. The groove has
 
 A resource pack can replace single graphics of a built-in theme: put a file with the same name in `assets/hudscope/hudscope_themes/<theme>/`, for example `assets/hudscope/hudscope_themes/forge/hotbar_selection.png` (the example pack does that). Every theme that takes that graphic from Forge gets yours too.
 
-- Same size as the original: nothing else to do. Another size: also copy the `theme.json` of that theme into your pack and set the offset.
+- Same size as the original (in GUI pixels): nothing else to do. Another size: also copy the `theme.json` of that theme into your pack and set the offset.
+- **The seven themes by The Floofy Poofy are HD since 0.4.0.** Their belt, flat belt, orb frame, shield, toughness and medallion are pictures at scale 4 with a `.png.mcmeta`. You can replace them with 1:1 pictures (no `.png.mcmeta` needed, see [Giving a picture a scale](#giving-a-picture-a-scale)) or with HD pictures of your own (with a `.png.mcmeta`). The built-in resource pack "Hudscope Pixel Themes" does exactly that with its 1:1 pictures.
+- **Groups of the HD themes:** their shield and toughness pictures are 28 x 33 GUI pixels, their medallion with ring and fills 30 x 30 (Archwood 34 x 34), larger than the places (26 x 29 and 26 x 26) of the templates. Replace the shield together with `armor_shield_tough`, and the medallion together with `level_medallion_ring`, `level_medallion_fill` and `level_medallion_fill_top`, otherwise the group does not fit and comes from the fallback.
 - The Cold Sweat overlays of the theme are not used on a canvas you replace (they belong to the old picture). Copy the matching overlays from the templates into your pack, or draw new ones, if you want to keep them.
 - **Resource packs for Hudscope before 0.3.0** replaced files in `assets/hudscope/textures/gui/hud/` or `textures/gui/sprites/hud/`. These folders are no longer used: move the files to `assets/hudscope/hudscope_themes/forge/` with the same names (the overlays to `overlays/`).
 
