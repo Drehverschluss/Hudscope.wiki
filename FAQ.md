@@ -67,7 +67,13 @@ In the cold Cold Sweat freezes part of your health, and it does not heal until y
 To the left above the belt. With a thermometer in your hotbar you also see the numbers.
 
 **How do I change the look of the HUD?**
-Choose one of the eight themes in the settings, section *Theme*. See [[Themes]].
+Choose one of the ten themes in the settings, section *Theme*. See [[Themes]].
+
+**Is there a look that fits the normal Minecraft interface?**
+Yes, *since 0.4.1*: the themes *Vanilla* and *Vanilla (Riveted)*. See [Themes](Themes#vanilla-and-vanilla-riveted).
+
+**Why does the armor in the Vanilla themes look like the one of my resource pack?**
+These themes show the armor icon of the game. If a resource pack changes it, the HUD shows the changed icon.
 
 **Why does my HUD look different in the Nether or the End?**
 By default the HUD shows Nether Fortress in the Nether and End in the End. Turn off *Theme by Dimension* or change the pairs in *Themes of Dimensions*.
@@ -79,13 +85,16 @@ The config names a theme that does not exist, for example because its resource p
 Those are the decorations of the theme. They never cover items or numbers; turn off *Decorations* if you prefer the HUD without them.
 
 **I like the pixel look of 0.3.x better.**
-Switch on the built-in resource pack *Hudscope Pixel Themes* under *Options → Resource Packs*, like Programmer Art. It comes with the mod. See [Themes](Themes#high-resolution-and-the-classic-pixel-look-since-040).
+Switch on the built-in resource pack *Hudscope Pixel Themes* under *Options → Resource Packs*, like Programmer Art. It comes with the mod and has pixel-art versions of all ten themes, *since 0.4.1* also of Forge, the default look. See [Themes](Themes#high-resolution-and-the-classic-pixel-look-since-040).
 
 **Do the HD themes need much memory?**
-About 3 MB of graphics memory for each theme you have seen since the last resource reload.
+A few MB of graphics memory for each theme you have seen since the last resource reload.
 
 **Can I make my own theme?**
 Yes, in a resource pack. See [Creating a theme](Creating-a-theme).
+
+**My resource pack replaces the orb frame of a built-in theme, and since 0.4.1 the built-in one is back.**
+The grooves of the built-in themes are longer now, so an older frame covers their ends. `/hudscope themes` shows the warning. Add a copy of the `theme.json` of that theme with the old `groove` to your pack, see [Creating a theme](Creating-a-theme#replacing-a-graphic-of-a-built-in-theme).
 
 **My old resource pack for Hudscope does not work any more.**
 Since 0.3.0 the graphics are in `assets/hudscope/hudscope_themes/forge/`. Move the files there with the same names, see [Creating a theme](Creating-a-theme#replacing-a-graphic-of-a-built-in-theme).

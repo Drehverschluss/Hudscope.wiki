@@ -19,8 +19,9 @@ For both I made the parts the designs did not have (slots, frames, cast bar, div
 
 ## Assets
 
-- The textures of the theme Forge (also the frost, icicles, soot and glow on the frames and the belt) and the mod logo were made for Hudscope. The frame and magnifying glass of the logo are the same as in the logos of my mods Perilscope, Gearscope, Packscope and Statscope. The icon of the built-in pack "Hudscope Pixel Themes" is made from the logo.
-- The theme kit (templates and the example resource pack "Hudscope Example Theme") is made from the theme Forge and is under the MIT license like the rest of the repository.
+- The textures of the theme Forge (in high resolution and as pixel art, also the frost, icicles, soot and glow on the frames and the belt) and the mod logo were made for Hudscope. The frame and magnifying glass of the logo are the same as in the logos of my mods Perilscope, Gearscope, Packscope and Statscope. The icon of the built-in pack "Hudscope Pixel Themes" is made from the logo.
+- The pictures of the themes Vanilla and Vanilla (Riveted) were made for Hudscope, in the look of the normal Minecraft interface. Their armor icon is the one of the installed game (or of a resource pack that changes it), drawn at runtime like the roll arrows of Combat Roll. Nothing by Mojang is part of Hudscope.
+- The theme kit (templates and the example resource pack "Hudscope Example Theme") is made from the pixel-art version of the theme Forge and is under the MIT license like the rest of the repository.
 - Hudscope ships no textures, fonts or other files of other mods, resource packs or games.
 
 ## Combat Roll textures

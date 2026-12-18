@@ -1,10 +1,10 @@
 # Themes
 
-A theme changes how the HUD looks: the belt, the orb frames, the slots, the frames of skills and effects, the cast bar and the dividers. Everything stays in its place, so you never have to learn the HUD again. Hudscope comes with eight themes, seven of them in high resolution, switches them by dimension if you like, and resource packs can add more.
+A theme changes how the HUD looks: the belt, the orb frames, the slots, the frames of skills and effects, the cast bar and the dividers. Everything stays in its place, so you never have to learn the HUD again. Hudscope comes with ten themes, switches them by dimension if you like, and resource packs can add more.
 
-![The eight built-in themes](https://raw.githubusercontent.com/Drehverschluss/Hudscope/main/docs/images/themes-overview.png)
+![The ten built-in themes](https://raw.githubusercontent.com/Drehverschluss/Hudscope/main/docs/images/themes-overview.png)
 
-## The eight themes
+## The ten themes
 
 | Theme | Id | Used by default |
 |---|---|---|
@@ -16,8 +16,10 @@ A theme changes how the HUD looks: the belt, the orb frames, the slots, the fram
 | Deepslate with Ores | `hudscope:deepslate_ores` | |
 | Geode | `hudscope:geode` | |
 | End | `hudscope:end` | in the End |
+| Vanilla (*since 0.4.1*) | `hudscope:vanilla` | |
+| Vanilla (Riveted) (*since 0.4.1*) | `hudscope:vanilla_riveted` | |
 
-All themes except Forge are made from the HUD designs by The Floofy Poofy (see [[Credits]]). *Since 0.4.0* they are drawn in high resolution; the pictures below show them like that.
+The seven themes from Nether Fortress to End are made from the HUD designs by The Floofy Poofy (see [[Credits]]). They are drawn in high resolution *since 0.4.0*, Forge *since 0.4.1*; the pictures below show them like that.
 
 ### Forge
 
@@ -51,17 +53,29 @@ All themes except Forge are made from the HUD designs by The Floofy Poofy (see [
 
 ![End](https://raw.githubusercontent.com/Drehverschluss/Hudscope/main/docs/images/theme-end.png)
 
+### Vanilla and Vanilla (Riveted)
+
+![Vanilla and Vanilla (Riveted)](https://raw.githubusercontent.com/Drehverschluss/Hudscope/main/docs/images/themes-vanilla.png)
+
+*Since 0.4.1.* The look of the normal Minecraft interface, for everyone who does not want a fantasy look: light stone, slots like in the inventory, and narrow strips behind the slots instead of a wide belt. Vanilla has smooth rings around the orbs, Vanilla (Riveted) four rivets on each ring.
+
+Your armor is shown by the armor icon of the game, with the number on it; it gets darker from below with your armor toughness. The icon is read from the game, so a resource pack that changes it changes the HUD too.
+
 ## High resolution and the classic pixel look (since 0.4.0)
 
-![The seven themes as pixel art (built-in pack) and in high resolution](https://raw.githubusercontent.com/Drehverschluss/Hudscope/main/docs/images/themes-pixel-vs-hd.png)
+![The themes as pixel art (built-in pack) and in high resolution](https://raw.githubusercontent.com/Drehverschluss/Hudscope/main/docs/images/themes-pixel-vs-hd.png)
 
-The seven themes by The Floofy Poofy (Nether Fortress, Archwood, Arcane Purple-Gold, Deepslate with Diamond, Deepslate with Ores, Geode and End) are built in at a higher resolution: belt, flat belt, orb frames, armor shield and level medallion come in four times the resolution, made from the original designs, and are drawn smoothly scaled down, so they are sharp at every GUI scale. Forge stays pixel art, and so do the small parts (selection, skill and effect frames, cast bar, dividers).
+The themes are built in at a higher resolution: belt, flat belt, orb frames, armor shield and level medallion come in four times the resolution and are drawn smoothly scaled down, so they are sharp at every GUI scale. *Since 0.4.1* that includes Forge. The small parts (selection, skill and effect frames, cast bar, dividers) stay pixel art; in the two Vanilla themes only the orb frames and the medallion are in high resolution, because the straight parts look right as pixel art.
+
+*Since 0.4.1* the glass and the grooves have smooth edges too, and ornaments over a groove stay whole:
+
+![The orb frame of Archwood in 0.4.0 and 0.4.1](https://raw.githubusercontent.com/Drehverschluss/Hudscope/main/docs/images/themes-smooth-edges.png)
 
 **If you prefer the classic pixel look** of Hudscope 0.3, switch on the built-in resource pack **Hudscope Pixel Themes**:
 
 1. *Options → Resource Packs*.
 2. Click *Hudscope Pixel Themes* in the list on the left ("The classic pixel look of Hudscope (built-in)"), so it moves to the right, above "Mod Resources".
-3. *Done*. The seven themes are pixel art now, the layout stays the same.
+3. *Done*. All ten themes are pixel art now, the layout stays the same. (In 0.4.0 the pack had the seven themes by The Floofy Poofy; Forge was pixel art anyway.)
 
 ![The built-in pack Hudscope Pixel Themes in the resource pack list](https://raw.githubusercontent.com/Drehverschluss/Hudscope/main/docs/images/pixel-pack-list.png)
 
@@ -69,7 +83,7 @@ The seven themes by The Floofy Poofy (Nether Fortress, Archwood, Arcane Purple-G
 - Other resource packs can lie above it; their pictures win.
 - `/hudscope themes` shows a turquoise line "higher resolution: ..." under each theme drawn in high resolution; with the pixel pack on, these lines are gone.
 
-![Archwood as pixel art and in high resolution](https://raw.githubusercontent.com/Drehverschluss/Hudscope/main/docs/images/theme-hd-comparison.png)
+![Forge as pixel art and in high resolution](https://raw.githubusercontent.com/Drehverschluss/Hudscope/main/docs/images/theme-hd-comparison.png)
 
 ## Choosing a theme
 
@@ -125,7 +139,11 @@ Some themes have decorations beyond the belt and the orbs: battlements, lanterns
 
 ![/hudscope themes](https://raw.githubusercontent.com/Drehverschluss/Hudscope/main/docs/images/hudscope-themes-command.png)
 
-The command lists every theme Hudscope found, with its id, name, author and the resource pack it comes from (`mod/hudscope` for the built-in ones, `file/...` for resource packs), and the warnings of the last resource load. A theme in red could not be loaded, with the reason. *Since 0.4.0* a turquoise line "higher resolution: belt.png x4, ..." lists the pictures of a theme that have a higher resolution, and the resource pack they come from if it is another one than that of the theme. The same lines are written to `logs/latest.log`.
+The command lists every theme Hudscope found, with its id, name, author and the resource pack it comes from (`mod/hudscope` for the built-in ones, `file/...` for resource packs), and the warnings of the last resource load. A theme in red could not be loaded, with the reason. The same lines are written to `logs/latest.log`. The picture shows the end of the list. Turquoise lines tell more about a theme:
+
+- "higher resolution (x4): belt.png, ..." (*since 0.4.0*): its pictures with a higher resolution, and the resource pack they come from if it is another one than that of the theme.
+- "edges: ..." (*since 0.4.1*): how the glass and the groove meet each HD orb frame, "at the resolution of the picture" (smooth) or "in whole GUI pixels".
+- "game sprites: ..." (*since 0.4.1*): sprites of the game, a mod or a resource pack the theme shows, such as the armor icon in the Vanilla themes, and the pack they come from.
 
 ## When something is wrong with a theme
 

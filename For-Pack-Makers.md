@@ -38,7 +38,7 @@ Players can change the settings in game. If a pack update should not overwrite t
 
 ## Themes
 
-- **The pixel look by default:** the themes by The Floofy Poofy are HD; their pixel-art versions are the built-in resource pack *Hudscope Pixel Themes*. To switch it on for your players, add its id to `resourcePacks` in your default `options.txt`, at the end of the list (= on top):
+- **The pixel look by default:** the built-in themes are HD, *since 0.4.1* also Forge; their pixel-art versions are the built-in resource pack *Hudscope Pixel Themes*. To switch it on for your players, add its id to `resourcePacks` in your default `options.txt`, at the end of the list (= on top):
 
 ```
 resourcePacks:["vanilla","mod_resources","mod/hudscope:resourcepacks/hudscope_pixel_themes"]

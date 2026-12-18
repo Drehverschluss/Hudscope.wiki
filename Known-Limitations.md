@@ -10,4 +10,4 @@
 - **Open chat at 1080p with GUI scale 4 and in small windows:** there is not enough height to lift the open chat completely, so it covers a part of the effects when they are above the orbs.
 - **Very little health** (below about 5 %) is hard to see behind the claws of the orb frame. The number and the pulse still show it.
 - **Long subtitles** can cover the top row of effects above the orbs at 1080p with GUI scale 3 or 4.
-- **No skins.** The look of the textures cannot be changed in the config.
+- **No skins for single parts.** The config chooses a whole theme; single textures are changed with a resource pack.

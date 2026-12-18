@@ -38,7 +38,7 @@ Open the settings from the mod list, with `/hudscope config`, or bind *Open sett
 
 To move parts of the HUD, open the layout editor: the *Edit Layout* button in the settings or `/hudscope layout`. See [[Layout]].
 
-Prefer the pixel look of the themes? Switch on *Hudscope Pixel Themes* under *Options → Resource Packs*. See [[Themes]].
+Prefer the look of the normal Minecraft interface? Choose the theme *Vanilla* in the settings. Prefer the pixel look of the themes? Switch on *Hudscope Pixel Themes* under *Options → Resource Packs*. See [[Themes]].
 
 ## Back to the vanilla HUD
 

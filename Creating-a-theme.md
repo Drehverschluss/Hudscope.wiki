@@ -12,7 +12,7 @@ How the themes look and how players choose them: [[Themes]].
 | Example resource pack "Hudscope Example Theme": a theme of its own (Verdigris) and one replaced graphic of Forge | [Hudscope-Example-Theme.zip](https://github.com/Drehverschluss/Hudscope/raw/main/theme-kit/Hudscope-Example-Theme.zip) |
 | Both to look at on GitHub | [theme-kit/](https://github.com/Drehverschluss/Hudscope/tree/main/theme-kit) |
 
-The templates are the graphics of Forge at the exact size of their places; you can paint over them and they load as they are. Each has a `<name>_guides.png` of the same size to put on a layer above your drawing (hide it before you save). The colors of the guides are explained in the `README.txt` of the templates. The templates and the example pack are under the MIT license: use them for your own themes as you like.
+The templates are the pixel-art graphics of Forge (the 1:1 look of the pack *Hudscope Pixel Themes*) at the exact size of their places; you can paint over them and they load as they are. Each has a `<name>_guides.png` of the same size to put on a layer above your drawing (hide it before you save). The colors of the guides are explained in the `README.txt` of the templates. For an orb frame in a higher resolution there is `orb_frame_guides_x4.png`. The templates and the example pack are under the MIT license: use them for your own themes as you like.
 
 ![All parts in 4x](https://raw.githubusercontent.com/Drehverschluss/Hudscope/main/theme-kit/templates/Hudscope-Theme-Overview.png)
 
@@ -38,7 +38,7 @@ The templates are the graphics of Forge at the exact size of their places; you c
 - The theme id is `<namespace>:<id>`, for example `assets/mypack/hudscope_themes/ruins/` is `mypack:ruins`. Use a namespace of your own, not `hudscope`; namespace and folder are lower case (`a-z`, `0-9`, `_`, `-`, `.`).
 - The folder must be directly in `hudscope_themes/`. A `theme.json` deeper down is ignored with a warning.
 - Every graphic is one PNG, drawn at **one picture pixel per GUI pixel** (like the vanilla GUI textures). Hudscope draws them without any smoothing. *Since 0.4.0* a picture may also have a higher resolution, with a small `.png.mcmeta` next to it, see [Higher resolution](#higher-resolution-since-040).
-- A file you leave out comes from the fallback theme (Forge unless you name another one). A theme can be just a `theme.json` and one picture.
+- A file you leave out comes from the fallback theme (Forge unless you name another one). *Since 0.4.1* Forge is in high resolution, so these parts are HD; if you want the pixel look everywhere, add the templates of the parts you did not draw. A theme can be just a `theme.json` and one picture.
 - A higher resource pack replaces single files of a lower one, as with any resource. That is also how you replace a graphic of a built-in theme (see below).
 
 ## theme.json
@@ -72,7 +72,8 @@ The templates are the graphics of Forge at the exact size of their places; you c
 | `beltFlat` | object `x`, `y` | the value of `belt` | The same for `belt_flat.png` (332 x 44) |
 | `orbFrame` | object `x`, `y`, `right` | place in the middle, `"mirror"` | Where the place of the frame (81 x 81) is in `orb_frame.png`. `right`: `"mirror"` (the right orb gets the left frame mirrored) or the file name of a right frame of its own, for example `"orb_frame_right"` |
 | `offsets` | object | empty | For every other graphic: `"<file name>": { "x": ..., "y": ... }`, the file name without `.png` |
-| `groove` | object `from`, `to` | `55`, `175` | Where the groove of the orb frames is open, in degrees (0 = straight down, 180 = straight up, measured on the outer side). The hunger and stamina bars fill from `from` to `to` |
+| `sprites` | object | empty | *Since 0.4.1:* a GUI sprite of the game, a mod or a resource pack as the armor shield, see [Sprites](#sprites-since-041) |
+| `groove` | object `from`, `to` | `55`, `175` | Where the groove of your orb frame is open, in degrees (0 = straight down, 180 = straight up, measured on the outer side), also with decimals. The hunger and stamina bars fill from `from` to `to`. It belongs to the `orb_frame.png` of your theme; a theme without one gets the frame and its groove from the fallback |
 | `colors` | object | the fallback's colors | Colors of the code that belong to the look, see "Colors" |
 | `fallback` | theme id | `hudscope:forge` | Where missing or broken graphics and missing colors come from. Its own fallback is used next, Forge at the end |
 | `scale` | number | `1` | *Since 0.4.0:* a whole number from 1 to 8, the scale of the pictures of this theme from the same resource pack that have no `.png.mcmeta` of their own, see [Higher resolution](#higher-resolution-since-040). Any other value and the theme is not loaded. Up to 0.3.1 only `1` was allowed: an older Hudscope does not load a theme with a higher `scale` |
@@ -98,8 +99,8 @@ Sizes in GUI pixels (1 picture pixel = 1 GUI pixel). "Place" is the box the HUD 
 | `skill_frame_empty.png` | 24 x 23 | part | 54,8 (+25 per slot); over each of the 9 skill slots (full belt) | over a slot without a spell | no | inside 18 x 16 at 3,4 (checked) | - | from the fallback |
 | `hotbar_selection.png` | 26 x 26 | part | 53,37 (+25 per slot); around the selected hotbar slot | over the selected socket, below the item | no | window 18 x 18 at 4,4 (checked) | - | from the fallback |
 | `hotbar_socket_corners.png` | 24 x 24 | part | 54,38 (+25 per slot); on each filled hotbar socket and the offhand socket (at 21,38), only with RarityCore | over the rarity background (18 x 18 inside the socket), below the item | no | inside 18 x 18 at 3,3 (checked) | - | from the fallback |
-| `armor_shield.png` | 26 x 29 | part | 19,7; same place over the flat belt: y -16, above its upper edge; not in Creative | the number on top (9 px from the top of the place, centred) | no | - | `armor_shield`, `armor_shield_tough` | the whole group from the fallback |
-| `armor_shield_tough.png` | 26 x 29 | part | 19,7; same place over the flat belt: y -16, above its upper edge; not in Creative | its rows from the bottom over the shield, as many as the armor toughness fills (all rows at toughnessFull) | no | - | `armor_shield`, `armor_shield_tough` | the whole group from the fallback |
+| `armor_shield.png` | 26 x 29 | part | 19,7; same place over the flat belt: y -16, above its upper edge; not in Creative | the number on top (9 px from the top of the place, centred); may be a [sprite](#sprites-since-041) instead | no | - | `armor_shield`, `armor_shield_tough` | the whole group from the fallback |
+| `armor_shield_tough.png` | 26 x 29 | part | 19,7; same place over the flat belt: y -16, above its upper edge; not in Creative | its rows from the bottom over the shield, as many as the armor toughness fills (all rows at toughnessFull); not needed with a [sprite](#sprites-since-041) | no | - | `armor_shield`, `armor_shield_tough` | the whole group from the fallback |
 | `level_medallion.png` | 26 x 26 | part | 290,6; flat belt: y 6; not in Creative | ring or fill and the level (9 px from the top) on top | no | - | `level_medallion`, `level_medallion_ring`, `level_medallion_fill`, `level_medallion_fill_top` | the whole group from the fallback |
 | `level_medallion_ring.png` | 26 x 26 | part | 290,6; flat belt: y 6; not in Creative | not drawn as a picture: its pixels appear one by one, clockwise from the top (xp.medallion = RING) | no | - | `level_medallion`, `level_medallion_ring`, `level_medallion_fill`, `level_medallion_fill_top` | the whole group from the fallback |
 | `level_medallion_fill.png` | 26 x 26 | part | 290,6; flat belt: y 6; not in Creative | not drawn as a picture: its pixels in rows 5 to 20 appear from the bottom (xp.medallion = FILL, default) | no | - | `level_medallion`, `level_medallion_ring`, `level_medallion_fill`, `level_medallion_fill_top` | the whole group from the fallback |
@@ -156,14 +157,14 @@ Without Spell Engine there is no skill row, and the HUD uses `belt_flat.png`: th
 
 - Box 81 x 81; the middle of the orb is the middle of pixel 40,40 of the box. Distances from there to pixel middles.
 - Glass: r < 27.5 must be fully transparent above the claw zone; the claw zone starts 5 rows below the middle (box rows 45 and lower), claws may reach into the glass there.
-- Groove: r 31.5 to 35.5 on the outer side (left frame: left; 0 degrees = straight down, 90 = outwards, 180 = straight up) must be fully transparent between `groove.from` and `groove.to`. Default 55 to 175 (Forge).
+- Groove: r 31.5 to 35.5 on the outer side (left frame: left; 0 degrees = straight down, 90 = outwards, 180 = straight up) must be fully transparent between `groove.from` and `groove.to`. Default 55 to 175, as in the template. (The built-in Forge has 46.7 to 177.9 *since 0.4.1*.)
 - Belt box relative to the frame box: the frame box is at -69,-14 of the belt box (left), 320,-14 (right); the frames cover the belt ends.
 
-- The liquid, the bubbles, the frost in the glass, the steam and the fill of the groove are drawn by the code under the frame. Everything that must show through has to be **fully** transparent: one half-transparent pixel in the glass is enough for a warning.
+- The liquid, the bubbles, the frost in the glass, the steam and the fill of the groove are drawn by the code under the frame. Everything that must show through has to be **fully** transparent: one half-transparent pixel in the glass is enough for a warning. For frames in a higher resolution the rule is softer at the edges, see [Orb frames: smooth edges](#orb-frames-smooth-edges-since-041).
 - The claws may reach into the glass from 5 rows below the middle on (the lower part of the glass).
-- The groove may be covered by decorations at its ends. Set `groove.from` and `groove.to` to the visible part: the bar then fills exactly between the visible ends. Read the angles from the picture above (the template `Hudscope-Orb-Frame-Angles.png` is in 8x).
+- The groove may be covered by decorations at its ends. Set `groove.from` and `groove.to` to the visible part: the bar then fills exactly between the visible ends. Read the angles from the picture above (the template `Hudscope-Orb-Frame-Angles.png` is in 8x; the white, yellow and green circles are for frames in a higher resolution).
 - *Since 0.4.0* ornaments may also lie in front of the groove in the middle of it, for example a gem or a banner: name those angles in `grooveCovered`, see [Ornaments in front of the groove](#ornaments-in-front-of-the-groove-groovecovered).
-- **Right frame:** by default the left frame mirrored. A right frame of its own: `"orbFrame": { "right": "orb_frame_right" }` and `orb_frame_right.png` with the same size; it sits where the mirror image would be, and the groove is checked on its right side.
+- **Right frame:** by default the left frame mirrored. A right frame of its own: `"orbFrame": { "right": "orb_frame_right" }` and `orb_frame_right.png` with the same size; it sits where the mirror image would be, and the groove is checked on its right side. The built-in Vanilla themes do that, so the light comes from the upper left on both orbs.
 
 ## offsets and pictures larger than their place
 
@@ -184,6 +185,30 @@ Every graphic has a fixed **place** in the HUD (the sizes in "All files"). The p
 - Shield, medallion, divider, selection, skill frames and socket corners never move; only the texts above the belt do.
 
 **Decorations off.** With *Decorations* off in the config (`theme.decorations: false`) every picture is cut to its place: no crown, no overhang, and nothing moves. Your theme should still look good like that.
+
+## Sprites (since 0.4.1)
+
+Instead of its own pictures a theme can show a **GUI sprite of the game, of a mod or of a resource pack** as its armor shield. The sprite is read from the installed game, so nothing of it is in your pack, and a resource pack that changes the sprite changes the HUD too. The built-in Vanilla themes show the armor icon of the game like this:
+
+```json
+"sprites": {
+  "armor_shield": { "sprite": "minecraft:hud/armor_full", "width": 27, "height": 27, "x": -1, "y": 1, "toughTint": "#6B666F" }
+}
+```
+
+| Key | Default | Meaning |
+|---|---|---|
+| `sprite` | required | The id of a GUI sprite: `<namespace>:<path>` is the file `assets/<namespace>/textures/gui/sprites/<path>.png` |
+| `width`, `height` | required | Size in the HUD, whole GUI pixels from 1 to 64. The sprite is scaled to it; a whole multiple of its own size looks best (the armor icon has 9 x 9, so 27 x 27) |
+| `x`, `y` | in the middle | The top left corner of the sprite on the place of the shield (26 x 29), whole GUI pixels, also below 0 |
+| `toughTint` | `#6B666F` | The color multiplied with the part that shows the armor toughness |
+
+- **Only `armor_shield` can be a sprite.** The one entry stands for both graphics, `armor_shield` and `armor_shield_tough`: the toughness is the same sprite in the color `toughTint`, filled from below. So the two always fit together.
+- **Pictures go first.** If the theme also has an `armor_shield.png` or `armor_shield_tough.png`, for example from a resource pack above it, the picture is used. Both in the same pack give a warning.
+- **A missing sprite:** the shield comes from the fallback theme, with a warning.
+- The sprite is drawn whole, also with *Decorations* off, and never moves anything. The armor value is in its middle.
+- `/hudscope themes` shows the line "game sprites: armor_shield = minecraft:hud/armor_full, 27 x 27 (vanilla)", in brackets the pack the sprite comes from.
+- `format` stays `1`. A Hudscope older than 0.4.1 warns about the unknown key and shows the shield of the fallback theme.
 
 ## Groups and checked areas
 
@@ -273,9 +298,9 @@ Order of the frame overlays: soot, glow, lava, frost, icicles. Order on the belt
 
 ## Higher resolution (since 0.4.0)
 
-![Archwood as pixel art and in high resolution](https://raw.githubusercontent.com/Drehverschluss/Hudscope/main/docs/images/theme-hd-comparison.png)
+![Forge as pixel art and in high resolution](https://raw.githubusercontent.com/Drehverschluss/Hudscope/main/docs/images/theme-hd-comparison.png)
 
-A picture may have more pixels than its size in GUI pixels: at **scale** s, s x s pixels of the picture make one GUI pixel. The HUD keeps its layout; only the picture gets finer. That is how the seven built-in themes by The Floofy Poofy are drawn since 0.4.0 (see [[Themes]]).
+A picture may have more pixels than its size in GUI pixels: at **scale** s, s x s pixels of the picture make one GUI pixel. The HUD keeps its layout; only the picture gets finer. That is how the built-in themes are drawn (see [[Themes]]).
 
 **Hudscope up to 0.3.1 does not know this.** It draws an HD picture with one picture pixel per GUI pixel, so the HUD becomes huge (four times as large at scale 4). Write "Needs Hudscope 0.4.0 or later" into the description of your pack.
 
@@ -316,9 +341,27 @@ assets/mypack/hudscope_themes/ruins/belt.png.mcmeta
 
 Every check works on GUI pixels; a pixel of the picture counts for the GUI pixel it lies in.
 
-- **Glass and groove of the orb frame:** a GUI pixel of the glass or the groove is only free if **all** picture pixels in it are fully transparent. The liquid is drawn in whole GUI pixels, so cut the glass and the groove out as a stair of whole GUI pixels, not as a smooth circle. A smooth cut leaves either a warning or gaps where the world shines through. Outside the glass the frame may have soft edges.
+- **Glass and groove of the orb frame:** their core must be fully transparent, the edge may be cut smoothly, see the next section. (In 0.4.0 they had to be cut as a stair of whole GUI pixels. Such frames still load.)
 - **Checked areas** (skill icon, item window of the selection, rarity background, effect icon): as before, in GUI pixels; each picture pixel counts by its middle.
 - **Reach of crowns and overhangs** is measured in whole GUI pixels.
+
+### Orb frames: smooth edges (since 0.4.1)
+
+![The orb frame of Archwood in 0.4.0 and 0.4.1](https://raw.githubusercontent.com/Drehverschluss/Hudscope/main/docs/images/themes-smooth-edges.png)
+
+The liquid and the bars are drawn in whole GUI pixels, but under a frame in a higher resolution they reach a little under it. So you only see the edge of your picture, as round as you draw it. All radii in GUI pixels from the middle of the orb (times 4 at scale 4):
+
+| | Glass | Groove |
+|---|---|---|
+| Cut the hole here | r 27.5 | r 31.5 to 35.5, between `groove.from` and `groove.to` |
+| Must be fully transparent (checked at the middle of every picture pixel) | r below 27, above the claw zone | r 32 to 35, from `from` + 0.5 to `to` - 0.5 degrees |
+| Keep the frame fully opaque, so the liquid can reach under it | from the hole to r 29.7 | around the hole from r 29.8 to 37.2, and 2.5 degrees beyond both ends |
+
+- Between the hole and the core the edge may be soft (half-transparent), for example from scaling down.
+- The circles are in `Hudscope-Orb-Frame-Angles.png`, and `orb_frame_guides_x4.png` is a guide layer for a frame at scale 4 (324 x 324).
+- **`/hudscope themes` tells you whether it worked:** "edges: orb_frame.png: glass and groove at the resolution of the picture". If it says "in whole GUI pixels (see-through at ... of the picture)", the frame is not opaque next to the hole at that pixel; it still works, but liquid and bars end in steps.
+- **Ends of the groove:** they look best right at an ornament: set `from` and `to` to the edge of the ornament, so the bar disappears under it.
+- This is only for pictures with a scale above 1. 1:1 frames are cut in whole GUI pixels as always.
 
 ### Drawing
 
@@ -330,7 +373,7 @@ Every check works on GUI pixels; a pixel of the picture counts for the GUI pixel
 ### Parts with rules of their own
 
 - **Ring and fill of the level medallion** (`level_medallion_ring`, `_fill`, `_fill_top`) are not drawn as pictures: their pixels appear one by one. They must have **scale 1**, otherwise that picture comes from the fallback (and the whole medallion group, if the fallback's picture does not fit the others). `level_medallion.png` itself may have a higher scale. As a group, all four must have the same size in GUI pixels and the same offset. If your `theme.json` has `"scale": 4`, give these three a `.png.mcmeta` with `"scale": 1`.
-- **Cold Sweat overlays** may have a scale of their own. They must be exactly as large as their canvas in GUI pixels (as wide, 10 times as high on the belt). An HD canvas can take 1:1 overlays; that is what the built-in themes do. HD overlays of the belt are very large (10 stages), and 1:1 is fine for frost and lava.
+- **Cold Sweat overlays** may have a scale of their own. They must be exactly as large as their canvas in GUI pixels (as wide, 10 times as high on the belt). An HD canvas can take 1:1 overlays; the built-in themes do that on the belt and for the icicles. HD overlays of the belt are very large (10 stages), and 1:1 is fine for frost and lava. *Since 0.4.1* the overlays frost, soot, glow and lava of the built-in orb frames have scale 4, because a 1:1 overlay does not fit exactly on a smooth edge.
 
 ### Ornaments in front of the groove: grooveCovered
 
@@ -341,7 +384,7 @@ Some frames have a gem, a banner or a claw lying over the groove. The groove has
 ```
 
 - A list of ranges `[from, to]` in degrees, measured like `groove` (0 = straight down, 90 = outwards, 180 = straight up, around the middle of the orb).
-- Inside these ranges the check leaves the groove out. The bar does not change: it fills between `groove.from` and `groove.to` as always and runs on under the ornament, so the ornament must cover the groove completely there.
+- Inside these ranges the check leaves the groove out. The bar does not change: it fills between `groove.from` and `groove.to` as always and runs on under the ornament, so the ornament must cover the groove completely there. It also works for ornaments at the ends of the groove.
 - **Reading the angles:** lay your frame over `Hudscope-Orb-Frame-Angles.png` from the templates (the frame box in 8x, a long line every 10 degrees and a short one every 2; at scale 4 make your frame twice as large first, at scale 1 eight times) and read where the ornament starts and ends on the groove. Add 1 degree on each side: the check works on whole GUI pixels, your ornament on picture pixels.
 - It looks best if the fill dives under the ornament: a soft shadow on the last few degrees of the groove before it, drawn on your picture.
 - It works at every scale, also for 1:1 frames, and for a right frame of its own (`orbFrame.right`, angles on its right side).
@@ -351,16 +394,17 @@ Some frames have a gem, a banner or a claw lying over the groove. The groove has
 
 A resource pack can replace single graphics of a built-in theme: put a file with the same name in `assets/hudscope/hudscope_themes/<theme>/`, for example `assets/hudscope/hudscope_themes/forge/hotbar_selection.png` (the example pack does that). Every theme that takes that graphic from Forge gets yours too.
 
+- **Only the orb frame replaced:** the grooves of the built-in themes are longer *since 0.4.1* (for example Forge 46.7 to 177.9 degrees instead of 55 to 175, Archwood 12.8 to 174 instead of 12 to 170). Also copy the `theme.json` of that theme into your pack and set `groove` to the angles of your frame, for a frame made from the template `"groove": { "from": 55, "to": 175 }`. Otherwise your frame covers the ends of the groove and is not used: you get a warning, and the next resource pack below or the fallback gives the frame.
 - Same size as the original (in GUI pixels): nothing else to do. Another size: also copy the `theme.json` of that theme into your pack and set the offset.
-- **The seven themes by The Floofy Poofy are HD since 0.4.0.** Their belt, flat belt, orb frame, shield, toughness and medallion are pictures at scale 4 with a `.png.mcmeta`. You can replace them with 1:1 pictures (no `.png.mcmeta` needed, see [Giving a picture a scale](#giving-a-picture-a-scale)) or with HD pictures of your own (with a `.png.mcmeta`). The built-in resource pack "Hudscope Pixel Themes" does exactly that with its 1:1 pictures.
-- **Groups of the HD themes:** their shield and toughness pictures are 28 x 33 GUI pixels, their medallion with ring and fills 30 x 30 (Archwood 34 x 34), larger than the places (26 x 29 and 26 x 26) of the templates. Replace the shield together with `armor_shield_tough`, and the medallion together with `level_medallion_ring`, `level_medallion_fill` and `level_medallion_fill_top`, otherwise the group does not fit and comes from the fallback.
+- **The built-in themes are HD:** the seven by The Floofy Poofy *since 0.4.0*, Forge *since 0.4.1* (Vanilla: only the orb frames and the medallion). Their belt, flat belt, orb frame, shield, toughness and medallion are pictures at scale 4 with a `.png.mcmeta`. You can replace them with 1:1 pictures (no `.png.mcmeta` needed, see [Giving a picture a scale](#giving-a-picture-a-scale)) or with HD pictures of your own (with a `.png.mcmeta`). The built-in resource pack "Hudscope Pixel Themes" does exactly that with its 1:1 pictures.
+- **Groups of the seven themes by The Floofy Poofy:** their shield and toughness pictures are 28 x 33 GUI pixels, their medallion with ring and fills 30 x 30 (Archwood 34 x 34), larger than the places (26 x 29 and 26 x 26) of the templates. Replace the shield together with `armor_shield_tough`, and the medallion together with `level_medallion_ring`, `level_medallion_fill` and `level_medallion_fill_top`, otherwise the group does not fit and comes from the fallback.
 - The Cold Sweat overlays of the theme are not used on a canvas you replace (they belong to the old picture). Copy the matching overlays from the templates into your pack, or draw new ones, if you want to keep them.
 - **Resource packs for Hudscope before 0.3.0** replaced files in `assets/hudscope/textures/gui/hud/` or `textures/gui/sprites/hud/`. These folders are no longer used: move the files to `assets/hudscope/hudscope_themes/forge/` with the same names (the overlays to `overlays/`).
 
 ## Testing
 
 1. Turn your pack on and choose your theme in the config screen. F3+T reads changed pictures and the `theme.json` again at once.
-2. `/hudscope themes`: your theme in green without warnings is fine; in gold with its warnings; in red if it could not be loaded. *Since 0.4.0* a turquoise line "higher resolution: belt.png x4, orb_frame.png x4, ..." lists the pictures with a scale above 1 and, if they come from another resource pack than the `theme.json`, that pack: check that every HD picture is there.
+2. `/hudscope themes`: your theme in green without warnings is fine; in gold with its warnings; in red if it could not be loaded. *Since 0.4.0* a turquoise line "higher resolution (x4): belt.png, orb_frame.png, ..." lists the pictures with a scale above 1 and, if they come from another resource pack than the `theme.json`, that pack: check that every HD picture is there. *Since 0.4.1* "edges: ..." tells how the glass and the groove meet each HD orb frame, and "game sprites: ..." names the sprites.
 3. Look at it at GUI scale 2, 3 and 4, with and without Spell Engine (flat belt), in Creative mode, with *Decorations* off, while casting, with effects beside and above the orbs (the *Example Effects* button of the config screen helps), and with Cold Sweat at `/temp set @s -120` and `120` if you made overlays.
 
 ### Messages in the log
@@ -399,10 +443,14 @@ Every message starts with `Hudscope theme <id>:` in `logs/latest.log` and is lis
 | *Since 0.4.0:* `level_medallion_ring.png has scale ..., but the code draws it pixel by pixel; it must have scale 1; using the one of ...` (also `_fill`, `_fill_top`) | Ring and fill of the medallion stay 1:1; with a `scale` in the `theme.json` give them a `.png.mcmeta` with `"scale": 1` |
 | *Since 0.4.0:* `"....png.mcmeta, section hudscope" has unknown keys [...] (known: scale)` (for the orb frame `scale, grooveCovered`) | A typo in the `.png.mcmeta`. The picture is used |
 | *Since 0.4.0:* `orb_frame.png.mcmeta: "grooveCovered": ... needs a list of [from, to] in degrees; ignored` / `"grooveCovered" has ..., which is no [from, to] with 0 <= from < to <= 180; ignored` | Write it as `[[from, to], ...]` |
-
-*Since 0.4.0* the messages about sizes give pictures with a higher scale in GUI pixels and in picture pixels, for example `is 330 x 66 GUI pixels (1320 x 264 at scale 4), smaller than its place of 332 x 67`. The message about the glass and the groove then gives its coordinates in GUI pixels and, for a frame with `grooveCovered`, counts only the pixels outside it.
 | `its fallback ... is not loaded, using hudscope:forge` | The fallback theme is missing (its pack is off?) |
 | `the fallbacks go round in a circle (... -> ...), using hudscope:forge` | Two themes name each other as fallback |
+| *Since 0.4.1:* `theme.json: "sprites": ... needs an object, ...` / `"sprites.armor_shield": ... needs "sprite" (the id of a GUI sprite) and "width" and "height" in whole GUI pixels from 1 to 64; ignored` | Fix the entry, see [Sprites](#sprites-since-041) |
+| *Since 0.4.1:* `"sprites.armor_shield": "x" and "y" must be whole numbers from -64 to 64; the sprite is in the middle` / `sprites.armor_shield.toughTint = ... is not a colour (#RRGGBB)` | Fix the value |
+| *Since 0.4.1:* `theme.json: "sprites" has "armor_shield", but the theme also has ....png; the sprite is not used` | Remove the picture or the entry |
+| *Since 0.4.1:* `armor_shield: the sprite ... is missing (no ...); using the shield of ...` / `... cannot be read (...)` | A typo in the id, or the mod or pack with the sprite is not there |
+
+*Since 0.4.0* the messages about sizes give pictures with a higher scale in GUI pixels and in picture pixels, for example `is 330 x 66 GUI pixels (1320 x 264 at scale 4), smaller than its place of 332 x 67`. The message about the glass and the groove then gives its coordinates in GUI pixels and, for a frame with `grooveCovered`, counts only the pixels outside it.
 
 Not about a single theme:
 
@@ -420,7 +468,8 @@ Not about a single theme:
 - **Decorations that only look good with the crown:** check your theme with *Decorations* off.
 - **The namespace `hudscope`** for your own theme: it works, but another pack can overwrite it. Use your own.
 - **HD pictures with a Hudscope older than 0.4.0:** the HUD is huge, because the old version draws every picture pixel as one GUI pixel. Say in your pack's description which Hudscope it needs.
-- **A smooth round cut-out in an HD orb frame:** the liquid is drawn in whole GUI pixels, so cut the glass and the groove as a stair of whole GUI pixels (see [What is checked](#what-is-checked-in-gui-pixels)).
+- **An HD orb frame that is see-through right next to the glass or the groove:** then the liquid cannot reach under it and ends in steps. Keep the frame opaque there (see [Orb frames: smooth edges](#orb-frames-smooth-edges-since-041)).
+- **A smooth round cut-out and Hudscope 0.4.0:** that version needs stairs of whole GUI pixels and uses the fallback. Write "Needs Hudscope 0.4.1 or later" into the description of your pack.
 - **`"scale": 4` in the `theme.json` and 1:1 ring and fill of the medallion without a `.png.mcmeta`:** they get scale 4 too and come from the fallback, with a warning.
 
 ## Using a theme in a modpack

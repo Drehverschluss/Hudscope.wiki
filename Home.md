@@ -4,7 +4,7 @@
 
 # Hudscope - Combined RPG HUD
 
-Hudscope replaces the vanilla HUD with one layout inspired by Diablo: a health orb on the left, a mana orb on the right and a belt between them with the hotbar, nine skill slots, armor and level. Mana, spells, cooldowns, roll charges, stamina, class resources and status effects all have their place in that one HUD, and a layout editor lets you move every part. Eight themes change its look, by dimension if you like, and resource packs can add their own. Minecraft 1.21.1, NeoForge, client only.
+Hudscope replaces the vanilla HUD with one layout inspired by Diablo: a health orb on the left, a mana orb on the right and a belt between them with the hotbar, nine skill slots, armor and level. Mana, spells, cooldowns, roll charges, stamina, class resources and status effects all have their place in that one HUD, and a layout editor lets you move every part. Ten themes change its look, by dimension if you like, and resource packs can add their own. Minecraft 1.21.1, NeoForge, client only.
 
 I built it mainly for my modpack [ImmersiveRPG & MineColonies](https://www.curseforge.com/minecraft/modpacks/immersiverpg-minecolonies), but it works in any pack and on its own.
 
@@ -16,7 +16,7 @@ I built it mainly for my modpack [ImmersiveRPG & MineColonies](https://www.curse
 - **Nine skill slots** for Spell Engine right above the hotbar, with keys, cooldowns and a cast bar.
 - **Body temperature** with Cold Sweat: ice and heat in the orbs, on the frames and the belt, frozen health as a lid of ice.
 - **Layout editor:** drag every part of the HUD where you want it, detach it from the belt or hide it. See [[Layout]].
-- **Eight themes** from stone and bronze to geode and End, seven of them in high resolution, switching by dimension. The classic pixel look comes as a built-in resource pack. See [[Themes]].
+- **Ten themes** in high resolution, from stone and bronze to geode and End, and two in the look of the normal Minecraft interface, switching by dimension. The classic pixel look comes as a built-in resource pack. See [[Themes]].
 - **Your own themes** in a resource pack, with templates and an example pack. See [Creating a theme](Creating-a-theme).
 - **Status effects** with three positions, optional frames and three ways to show the remaining time.
 - **Every integration is optional.** What you don't have installed simply isn't there. See [[Integrations]].
@@ -39,7 +39,7 @@ I built it mainly for my modpack [ImmersiveRPG & MineColonies](https://www.curse
 | [[Integrations]] | What Hudscope shows for each mod, what it hides, what happens if an integration fails |
 | [[Configuration]] | The config screen and all options of `client.json` |
 | [[Layout]] | The layout editor: moving, detaching and hiding parts, the section `layout` |
-| [[Themes]] | The eight themes, the pixel look, choosing one, themes by dimension, decorations, `/hudscope themes` |
+| [[Themes]] | The ten themes, the pixel look, choosing one, themes by dimension, decorations, `/hudscope themes` |
 | [Creating a theme](Creating-a-theme) | Your own theme in a resource pack: every file, `theme.json`, templates, example pack |
 | [For pack makers](For-Pack-Makers) | Pack defaults, layout, class resources, hiding layers and effects, chat width |
 | [[Compatibility]] | Versions, other HUD mods, shaders, servers |
