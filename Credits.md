@@ -17,11 +17,13 @@ The themes Nether Fortress, Archwood, Arcane Purple-Gold, Deepslate with Diamond
 
 For both I made the parts the designs did not have (slots, frames, cast bar, dividers) and the Cold Sweat overlays in their colors and shapes. For Archwood, The Floofy Poofy also drew a sheet of parts; the selection frame, the wreath of the level medallion and the cast bar come from it.
 
+The Steampunk theme in the theme kit (*since 0.5.0*, the resource pack "Hudscope Steampunk Theme", not in the mod jar) is based on one of these designs too, in high resolution and as pixel art. It is under the MIT license like the rest of the repository.
+
 ## Assets
 
 - The textures of the theme Forge (in high resolution and as pixel art, also the frost, icicles, soot and glow on the frames and the belt) and the mod logo were made for Hudscope. The frame and magnifying glass of the logo are the same as in the logos of my mods Perilscope, Gearscope, Packscope and Statscope. The icon of the built-in pack "Hudscope Pixel Themes" is made from the logo.
 - The pictures of the themes Vanilla and Vanilla (Riveted) were made for Hudscope, in the look of the normal Minecraft interface. Their armor icon is the one of the installed game (or of a resource pack that changes it), drawn at runtime like the roll arrows of Combat Roll. Nothing by Mojang is part of Hudscope.
-- The theme kit (templates and the example resource pack "Hudscope Example Theme") is made from the pixel-art version of the theme Forge and is under the MIT license like the rest of the repository.
+- The templates and the example resource pack "Hudscope Example Theme" of the theme kit are made from the pixel-art version of the theme Forge and are under the MIT license like the rest of the repository.
 - Hudscope ships no textures, fonts or other files of other mods, resource packs or games.
 
 ## Combat Roll textures

@@ -1,6 +1,6 @@
 # Themes
 
-A theme changes how the HUD looks: the belt, the orb frames, the slots, the frames of skills and effects, the cast bar and the dividers. Everything stays in its place, so you never have to learn the HUD again. Hudscope comes with ten themes, switches them by dimension if you like, and resource packs can add more.
+A theme changes how the HUD looks: the belt, the orb frames, the slots, the frames of skills and effects, the cast bar and the dividers. Everything stays in its place, so you never have to learn the HUD again. Hudscope comes with ten themes, switches them by dimension if you like, and resource packs can add more. One of them is [Steampunk](#steampunk), a theme with steam and turning gears that you can download.
 
 ![The ten built-in themes](https://raw.githubusercontent.com/Drehverschluss/Hudscope/main/docs/images/themes-overview.png)
 
@@ -60,6 +60,25 @@ The seven themes from Nether Fortress to End are made from the HUD designs by Th
 *Since 0.4.1.* The look of the normal Minecraft interface, for everyone who does not want a fantasy look: light stone, slots like in the inventory, and narrow strips behind the slots instead of a wide belt. Vanilla has smooth rings around the orbs, Vanilla (Riveted) four rivets on each ring.
 
 Your armor is shown by the armor icon of the game, with the number on it; it gets darker from below with your armor toughness. The icon is read from the game, so a resource pack that changes it changes the HUD too.
+
+## Steampunk
+
+*Since 0.5.0.* Steampunk is not part of the mod. It is a resource pack with two themes, "Steampunk" in high resolution and "Steampunk (Pixel)" as pixel art, and the example for [everything a theme can do](Example-Steampunk).
+
+![Steampunk while standing, walking and sprinting](https://raw.githubusercontent.com/Drehverschluss/Hudscope/main/docs/images/steampunk.gif)
+
+- Steam and gears follow you: calm while you stand, faster while you walk, fastest while you sprint. The lanterns flicker.
+- The gauge at the health orb shows your body temperature (with Cold Sweat) from -150 to +150. From 100 on, where cold and heat hurt, its needle trembles.
+
+**How to get it:**
+
+1. Download [Hudscope-Steampunk-Theme.zip](https://github.com/Drehverschluss/Hudscope/raw/main/theme-kit/Hudscope-Steampunk-Theme.zip) and put it into the `resourcepacks` folder of your game. It needs Hudscope 0.5.0 or later.
+2. *Options → Resource Packs*: switch on *Hudscope Steampunk Theme*.
+3. In the Hudscope settings, section *Theme*, click the button next to *Theme* until it shows *Steampunk* or *Steampunk (Pixel)*. Or give it to one dimension, for example `minecraft:the_nether = hudscope_steampunk:steampunk`.
+
+![Steampunk in high resolution and as pixel art](https://raw.githubusercontent.com/Drehverschluss/Hudscope/main/docs/images/steampunk-hd-pixel.png)
+
+The look is based on a design by The Floofy Poofy (see [[Credits]]). The pack is under the MIT license.
 
 ## High resolution and the classic pixel look (since 0.4.0)
 
@@ -131,9 +150,15 @@ In `client.json`:
 
 ## Decorations
 
-Some themes have decorations beyond the belt and the orbs: battlements, lanterns, crystals, a crown on the cast bar. They are always behind your items, icons and numbers. Where a decoration would cover something, that thing moves: the item name and the action bar move up, the effects above the orbs move up, the effects beside the orbs move out, and the artifacts and class resources next to the cast bar move aside a little.
+Some themes have decorations beyond the belt and the orbs: battlements, lanterns, crystals, a crown on the cast bar. They are always behind your items, icons and numbers; a theme may only put the decoration of the XP divider and the selection in front of the skill frames (*since 0.5.0*). Where a decoration would cover something, that thing moves: the item name and the action bar move up, the effects above the orbs move up, the effects beside the orbs move out, and the artifacts and class resources next to the cast bar move aside a little.
 
 *Decorations* off (`theme.decorations: false`) cuts every graphic to its place: no crowns, nothing reaches beyond the belt and the orbs, and nothing moves.
+
+## Animations (since 0.5.0)
+
+A theme can have parts that move. The built-in themes have none; [Steampunk](#steampunk) shows what is possible. *Animations* off (`theme.animations: false`) lets everything stand still. Only gauges keep showing their value, because a needle that stands still would show something wrong.
+
+Animations never flash: every picture stays for at least a twentieth of a second.
 
 ## /hudscope themes
 
@@ -144,6 +169,13 @@ The command lists every theme Hudscope found, with its id, name, author and the 
 - "higher resolution (x4): belt.png, ..." (*since 0.4.0*): its pictures with a higher resolution, and the resource pack they come from if it is another one than that of the theme.
 - "edges: ..." (*since 0.4.1*): how the glass and the groove meet each HD orb frame, "at the resolution of the picture" (smooth) or "in whole GUI pixels".
 - "game sprites: ..." (*since 0.4.1*): sprites of the game, a mod or a resource pack the theme shows, such as the armor icon in the Vanilla themes, and the pack they come from.
+- "layers: ..." (*since 0.5.0*): which parts the theme puts further to the front or to the back.
+- "overhang in front: ..." (*since 0.5.0*): decorations that lie in front of the skill frames.
+- "animations: ..." (*since 0.5.0*): every animation with its length, its speed and the picture it lies on.
+
+The entry of Steampunk has the last two:
+
+![/hudscope themes: the entry of Steampunk](https://raw.githubusercontent.com/Drehverschluss/Hudscope/main/docs/images/hudscope-themes-steampunk.png)
 
 ## When something is wrong with a theme
 
@@ -152,4 +184,4 @@ The command lists every theme Hudscope found, with its id, name, author and the 
 - **Missing graphics** come from the fallback without a warning. That is how a theme can change only a few parts.
 - Nothing of this can crash the game. After fixing a resource pack, press F3+T.
 
-Making your own theme: [Creating a theme](Creating-a-theme).
+Making your own theme: [Creating a theme](Creating-a-theme). A complete one, file by file: [Example: Steampunk](Example-Steampunk).

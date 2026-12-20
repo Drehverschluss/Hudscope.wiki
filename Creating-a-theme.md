@@ -2,17 +2,18 @@
 
 This page is for resource pack and modpack makers. A Hudscope theme is a folder in a resource pack with a `theme.json` and PNG files. You can make a whole theme of your own, or replace single graphics of a built-in one. No code and no mod are needed; Hudscope finds the theme when resources load, checks every file and tells you what is wrong.
 
-How the themes look and how players choose them: [[Themes]].
+How the themes look and how players choose them: [[Themes]]. A complete theme with animations, explained file by file: [Example: Steampunk](Example-Steampunk).
 
 ## Downloads
 
 | What | Download |
 |---|---|
-| Templates: every graphic as a 1:1 template with a guide layer, an overview of all parts, the orb frame with its angles, a picture about offsets | [Hudscope-Theme-Templates.zip](https://github.com/Drehverschluss/Hudscope/raw/main/theme-kit/Hudscope-Theme-Templates.zip) |
+| Templates: every graphic as a 1:1 template with a guide layer, an overview of all parts, the orb frame with its angles, a picture about offsets, a `theme.json` with the default values | [Hudscope-Theme-Templates.zip](https://github.com/Drehverschluss/Hudscope/raw/main/theme-kit/Hudscope-Theme-Templates.zip) |
 | Example resource pack "Hudscope Example Theme": a theme of its own (Verdigris) and one replaced graphic of Forge | [Hudscope-Example-Theme.zip](https://github.com/Drehverschluss/Hudscope/raw/main/theme-kit/Hudscope-Example-Theme.zip) |
-| Both to look at on GitHub | [theme-kit/](https://github.com/Drehverschluss/Hudscope/tree/main/theme-kit) |
+| Example resource pack "Hudscope Steampunk Theme" (*since 0.5.0*): a complete theme in high resolution and as pixel art, with animations, see [Example: Steampunk](Example-Steampunk) | [Hudscope-Steampunk-Theme.zip](https://github.com/Drehverschluss/Hudscope/raw/main/theme-kit/Hudscope-Steampunk-Theme.zip) |
+| All of them to look at on GitHub | [theme-kit/](https://github.com/Drehverschluss/Hudscope/tree/main/theme-kit) |
 
-The templates are the pixel-art graphics of Forge (the 1:1 look of the pack *Hudscope Pixel Themes*) at the exact size of their places; you can paint over them and they load as they are. Each has a `<name>_guides.png` of the same size to put on a layer above your drawing (hide it before you save). The colors of the guides are explained in the `README.txt` of the templates. For an orb frame in a higher resolution there is `orb_frame_guides_x4.png`. The templates and the example pack are under the MIT license: use them for your own themes as you like.
+The templates are the pixel-art graphics of Forge (the 1:1 look of the pack *Hudscope Pixel Themes*) at the exact size of their places; you can paint over them and they load as they are. Each has a `<name>_guides.png` of the same size to put on a layer above your drawing (hide it before you save). The colors of the guides are explained in the `README.txt` of the templates. For an orb frame in a higher resolution there is `orb_frame_guides_x4.png`. The templates and both example packs are under the MIT license: use them for your own themes as you like.
 
 ![All parts in 4x](https://raw.githubusercontent.com/Drehverschluss/Hudscope/main/theme-kit/templates/Hudscope-Theme-Overview.png)
 
@@ -73,11 +74,14 @@ The templates are the pixel-art graphics of Forge (the 1:1 look of the pack *Hud
 | `orbFrame` | object `x`, `y`, `right` | place in the middle, `"mirror"` | Where the place of the frame (81 x 81) is in `orb_frame.png`. `right`: `"mirror"` (the right orb gets the left frame mirrored) or the file name of a right frame of its own, for example `"orb_frame_right"` |
 | `offsets` | object | empty | For every other graphic: `"<file name>": { "x": ..., "y": ... }`, the file name without `.png` |
 | `sprites` | object | empty | *Since 0.4.1:* a GUI sprite of the game, a mod or a resource pack as the armor shield, see [Sprites](#sprites-since-041) |
+| `layers` | object | empty | *Since 0.5.0:* which part of the HUD lies in front of which, see [Layers](#layers-since-050) |
+| `overhangFront` | list | empty | *Since 0.5.0:* `"xp_divider"` and `"hotbar_selection"`: what they have beyond their place lies in front of the skill frames, see [Overhang in front](#overhang-in-front-overhangfront) |
+| `animations` | list | empty | *Since 0.5.0:* parts that move, see [Animations](#animations-since-050) |
 | `groove` | object `from`, `to` | `55`, `175` | Where the groove of your orb frame is open, in degrees (0 = straight down, 180 = straight up, measured on the outer side), also with decimals. The hunger and stamina bars fill from `from` to `to`. It belongs to the `orb_frame.png` of your theme; a theme without one gets the frame and its groove from the fallback |
 | `colors` | object | the fallback's colors | Colors of the code that belong to the look, see "Colors" |
 | `fallback` | theme id | `hudscope:forge` | Where missing or broken graphics and missing colors come from. Its own fallback is used next, Forge at the end |
 | `scale` | number | `1` | *Since 0.4.0:* a whole number from 1 to 8, the scale of the pictures of this theme from the same resource pack that have no `.png.mcmeta` of their own, see [Higher resolution](#higher-resolution-since-040). Any other value and the theme is not loaded. Up to 0.3.1 only `1` was allowed: an older Hudscope does not load a theme with a higher `scale` |
-| `_comment` | anything | | Ignored, for your notes (also inside the objects) |
+| `_comment` | anything | | Ignored, for your notes (also inside the other objects, but not inside `offsets` and `colors`, where it gives a warning) |
 
 - Unknown keys give a warning (also inside `belt`, `orbFrame`, `groove` and `offsets`), the theme loads anyway.
 - **The format stays.** `format` stays `1`: later versions of Hudscope only add new, optional keys. An older Hudscope warns about keys it does not know and loads the theme anyway.
@@ -112,7 +116,7 @@ Missing file: quietly from the fallback theme. Broken file (not a PNG, smaller t
 
 ### Places on the belt
 
-What the code draws on `belt.png` (box 332 x 67). Not checked, but these areas should be plain: items, icons and numbers are drawn on them.
+What the code draws on `belt.png` (box 332 x 67). Not checked, but these areas should be plain: items, icons and numbers are drawn on them. Players can move or hide the shield, the medallion and the roll charges, so the belt should also look good without them.
 
 | What | x, y | Size |
 |---|---|---|
@@ -127,7 +131,7 @@ What the code draws on `belt.png` (box 332 x 67). Not checked, but these areas s
 | level medallion | 290,6 | 26 x 26 |
 | XP divider | 51,31 | 230 x 7 |
 | Combat Roll charges (key cap above them) | 281,43 | 39 x 15 |
-| attack indicator (without Combat Roll) | 294,41 | 18 x 18 |
+| attack indicator (without Combat Roll, *since 0.5.0* also when the player moved the roll charges away or hid them) | 294,41 | 18 x 18 |
 
 `belt_flat.png` (box 332 x 44) is the belt without its rows 8 to 30 (the skill row). Lower part as on the full belt, 23 rows higher:
 
@@ -174,6 +178,8 @@ Every graphic has a fixed **place** in the HUD (the sizes in "All files"). The p
 
 **What lies behind and what in front.** Everything of a picture that is outside its place is drawn right after the belt, behind everything else on it. So a decoration never covers an item, an icon, a cooldown, a number or a key, also not those of the neighbouring place. The places themselves are drawn where they always were. Effect frames are drawn with the effects, in one piece.
 
+*Since 0.5.0* there are two exceptions: [`overhangFront`](#overhang-in-front-overhangfront) puts the overhang of the divider or the selection in front of the skill frames, and a part with a [layer](#layers-since-050) of its own is drawn in one piece with its overhang.
+
 **What moves.**
 
 - **Item name and action bar:** they stay 10 GUI pixels above the highest crown. Counted as crown: `belt.png` above the belt, and what the divider, the skill frames, the selection, the socket corners, the shield and the medallion have above the top of the belt (the shield and the medallion not in Creative). The crown of the cast bar always counts, also when you are not casting, so the item name never jumps. With Forge the item name is 26 GUI pixels above the belt, so a crown of up to 16 pixels on the belt (or 4 pixels on the cast bar) changes nothing. Messages while casting move up with it.
@@ -184,7 +190,7 @@ Every graphic has a fixed **place** in the HUD (the sizes in "All files"). The p
 - **The chat** moves up with the effects when it would cover them.
 - Shield, medallion, divider, selection, skill frames and socket corners never move; only the texts above the belt do.
 
-**Decorations off.** With *Decorations* off in the config (`theme.decorations: false`) every picture is cut to its place: no crown, no overhang, and nothing moves. Your theme should still look good like that.
+**Decorations off.** With *Decorations* off in the config (`theme.decorations: false`) every picture is cut to its place: no crown, no overhang, and nothing moves. Your theme should still look good like that. Animations are cut the same way.
 
 ## Sprites (since 0.4.1)
 
@@ -292,6 +298,7 @@ With [Cold Sweat](https://www.curseforge.com/minecraft/mc-mods/cold-sweat), fros
 
 Order of the frame overlays: soot, glow, lava, frost, icicles. Order on the belt: frost, soot, glow, lava, icicles. An overlay lies exactly on its canvas picture (same size, same offset). The 10 stages of a belt overlay are one below the other, each as high as the belt picture; stage 1 is the weakest, the HUD fades from one to the next. Overlays always come from the theme of their canvas and from the same resource pack as the canvas picture, never from a fallback; missing ones mean no effect there, without a warning. So a pack that replaces only the belt or the orb frame of a theme shows no Cold Sweat effects on it unless it brings the matching overlays too. The inside of the orbs (frost, ice lid, boiling, steam) is drawn by the code in every theme.
 
+- *Since 0.5.0* the overlays lie on top of the [animations](#animations-since-050): soot dims a lantern. They do not move, so draw them without the parts that turn, and keep a gauge free.
 - The templates contain the overlays of Forge with guides (one box per stage, the middle of the belt marked).
 - A stage does not have to reach further than the one before: in the built-in themes the lava stops where the stone ends.
 - **Overlays only count if they come from the same resource pack as the picture they lie on.** If a pack replaces only the belt of a theme, the overlays of that theme are not used on it (see "Common mistakes").
@@ -390,6 +397,164 @@ Some frames have a gem, a banner or a claw lying over the groove. The groove has
 - It works at every scale, also for 1:1 frames, and for a right frame of its own (`orbFrame.right`, angles on its right side).
 - A broken entry gives a warning and is left out; then the groove is checked there, and the frame usually comes from the fallback.
 
+## Layers (since 0.5.0)
+
+With `layers` a theme says which part of the HUD lies in front of which. The belt is at 0, a higher number is further in front:
+
+```json
+"layers": { "leftOrb": -10, "rightOrb": -10 }
+```
+
+Here the orbs lie behind the ends of the belt instead of in front of them.
+
+| Part | Default | Part | Default |
+|---|---|---|---|
+| `belt` | 0 | `artifacts` | 50 |
+| `leftOrb` | 10 | `temperature` | 60 |
+| `rightOrb` | 11 | `castBar` | 70 |
+| `shield` | 20 | `classResources` | 80 |
+| `medallion` | 30 | `goodEffects` | 90 |
+| `rollCharges` | 40 | `badEffects` | 100 |
+
+- Whole numbers from -1000 to 1000. Name only the parts you want to change.
+- **The player goes first.** What a player sets in the layout editor counts before your theme, see [Layout](Layout#in-front-and-behind-since-050).
+- **Not from the fallback.** `layers` belongs to your pictures; a theme that uses yours as its fallback does not get them.
+- The belt never covers the number of the armor, the level and the numbers of the orbs.
+- A part with a layer of its own is drawn in one piece with its overhang. That is also so if you write the default number, so leave out what you do not need: a crown of the shield would then lie on the belt instead of behind the things on it.
+- If the belt hides a part nearly completely at its usual place, you get a warning.
+
+**A pocket in the belt.** A shield at its usual place lies in the middle of the belt, so behind it you would not see it. If you want it to stick in a pocket:
+
+1. `belt.png`: cut an opening where the shield is (19,7, 26 x 29) and leave the lower part of the belt standing with an edge. The number of the armor is at row 9 of the shield, so let the edge begin at row 17 or lower.
+2. `armor_shield.png`: draw the dark back of the pocket around the shield, a little larger than the opening, otherwise you see the world beside the shield.
+3. `theme.json`: `"layers": { "shield": -10 }`. Without the opening you would get the warning that the belt hides the shield.
+
+Keep the opening free in the Cold Sweat overlays of the belt too. The flat belt needs no pocket, the shield stands out above it anyway. The armor toughness fills the shield from below, so a little of it stays hidden in the pocket.
+
+### Overhang in front: overhangFront
+
+Everything of the XP divider beyond its place lies behind the skill frames. A gear or a gem in its middle is cut off there. With `overhangFront` it lies in front of them, still behind cooldowns, keys and items:
+
+```json
+"overhangFront": ["xp_divider"]
+```
+
+- `"xp_divider"` stands for all three dividers, `"hotbar_selection"` for the selection frame. Others cannot be named.
+- Unlike `layers` it goes with the picture: a theme that takes the divider from yours as its fallback gets it in front too.
+- It needs a picture of your own for it, otherwise there is a warning.
+- With *Decorations* off there is no overhang, so it does nothing.
+
+## Animations (since 0.5.0)
+
+`animations` is a list of small pictures that move on top of a picture of your theme: steam, the light of a lantern, a gear, the needle of a gauge.
+
+```json
+"animations": [
+  { "file": "steam", "on": "orb_frame", "x": 20, "y": -44, "frames": 16, "time": 1600 },
+  { "file": "lantern_glow", "on": "orb_frame", "x": -10, "y": 20, "pulse": "flicker", "from": 0.6, "to": 1.0, "time": 3200 }
+]
+```
+
+There are three kinds: a **strip** of pictures (`frames` with `time`), a **pulse** of one picture (`pulse` with `time`) and a **gauge** (`frames` with `value`).
+
+| Key | For | Default | Meaning |
+|---|---|---|---|
+| `file` | all | required | The picture in the folder of the theme, without `.png`. Several entries may use the same file |
+| `on` | all | required | The picture it lies on: `belt`, `belt_flat`, `orb_frame`, the file name of your right orb frame, `xp_divider_engraved`, `xp_divider_bronze` or `xp_divider_plain` |
+| `x`, `y` | all | required | Where its top left corner is, in whole GUI pixels from the top left corner of the **place** of that picture (not of the picture itself), -512 to 512. Above and to the left of the place they are below 0 |
+| `frames` | strip, gauge | | How many pictures the strip has, 2 to 64. They are one below the other, all of the same height |
+| `pulse` | pulse | | `"wave"`: calmly up and down once per loop. `"flicker"`: unsteady like a flame |
+| `from`, `to` | pulse | `0`, `1` | Lowest and highest opacity, 0 to 1 |
+| `time` | strip, pulse | required | How long one loop takes, in milliseconds. A strip needs at least 50 ms per picture, a pulse at least 500 ms, at most 600000 |
+| `start` | strip, pulse | `0` | Starts this much later, in milliseconds (0 to 600000), so two lanterns do not flicker the same |
+| `mirror` | all | `false` | Flips the picture from left to right. Its place stays the same |
+| `reverse` | strip | `false` | The strip runs backwards |
+| `speed` | strip, pulse | steady | Faster and slower, see [Follow the player](#follow-the-player-speed) |
+| `link` | strip, pulse | | A name: entries with the same name share one clock, see [Gears that mesh](#gears-that-mesh-link) |
+| `value` | gauge | | The picture follows a value of the player, see [Gauges](#gauges-value) |
+
+- **Where they lie:** right on their picture, below the numbers, icons and items, and below the Cold Sweat overlays. On an orb frame they lie over the glass, so keep the glass and the groove free. If an animation covers them, you get a warning, and it is used anyway.
+- **The right orb:** without a right frame of its own it shows the animations of the left one mirrored. With a right frame of its own (`orbFrame.right`) it needs entries of its own. The same file works there with `"mirror": true`.
+- **Higher resolution:** a strip gets its scale like every other picture, from a `.png.mcmeta` or the `scale` of the `theme.json`. Width and height of each picture must be whole multiples of it. Hudscope cuts the strip into single textures, so there need not be a gap between the pictures.
+- **What moves away from them:** the reach of an animation counts like a crown, over all its pictures. Effects and chat stay still while the steam rises.
+- **Same resource pack:** an animation must come from the same pack as the picture it lies on. If another pack replaces only your orb frame, its animations are gone.
+- **Fallback:** a theme that takes the belt from its fallback gets the animations of that belt too.
+- **Animations off** (`theme.animations: false`): a strip stands on its first picture, a pulse on its highest opacity. Choose a first picture that looks good standing still. A gauge keeps following its value.
+- **Older versions:** Hudscope 0.4.1 warns about the unknown key and shows only the still picture. Write "Needs Hudscope 0.5.0 or later" into the description of your pack.
+
+### Follow the player: speed
+
+```json
+"speed": { "by": "movement", "still": 0.6, "sneak": 0.8, "walk": 1.0, "sprint": 2.0, "wobble": 0.2 }
+```
+
+| Key | Default | Meaning |
+|---|---|---|
+| `by` | | `"movement"`: the four levels below count. Without it only `wobble` works |
+| `still` | `0.6` | Standing, floating, sinking, falling |
+| `sneak` | `0.8` | Sneaking and crawling |
+| `walk` | `1` | Everything else that moves: walking, climbing, wading, flying in creative mode |
+| `sprint` | `2` | Sprinting, fast swimming, gliding with an elytra |
+| `wobble` | `0` | The speed calmly changes by itself by up to this share, 0 to 0.9. It never runs backwards |
+
+- The numbers are factors on the speed that `time` gives, 0 to 4. With 0 it stands still.
+- On a mount, in a boat or a minecart it is `walk` up to the speed of a sprinting player and `sprint` above.
+- The speed changes smoothly, within about one and a half seconds.
+- No picture is shown for less than 50 ms. If `time` and the highest level would go below that, the speed is capped, with a warning. Example: 16 pictures in 1600 ms are 100 ms each, so 2 is the highest speed.
+
+### Gears that mesh: link
+
+Two gears that mesh must turn at the same speed all the time, also while the speed changes. Give them the same `link`:
+
+```json
+{ "file": "gear_chimney", "on": "orb_frame_right", "x": 21, "y": -17, "frames": 24, "time": 2160, "reverse": true, "link": "crown",
+  "speed": { "by": "movement", "still": 0.65, "sneak": 0.8, "walk": 1.0, "sprint": 1.8, "wobble": 0.2 } },
+{ "file": "gear_crown", "on": "orb_frame_right", "x": 4, "y": -15, "frames": 24, "time": 2160, "link": "crown" }
+```
+
+- Only one of them has the `speed`, it counts for all of them.
+- They share the **time**, not the place in the loop: each keeps its own `time`. A gear with 8 teeth next to one with 16 needs half the time for a whole turn.
+- `reverse` turns one of them the other way. **`mirror` does that by itself,** because a flipped picture turns the other way; do not use both for that.
+- `start` moves one of them by a part of a tooth, so the teeth fit into each other.
+
+### Gauges: value
+
+```json
+{ "file": "gauge_needle", "on": "orb_frame", "x": 60, "y": -11, "frames": 49,
+  "value": { "by": "temperature", "from": -150, "to": 150, "shake": { "below": -100, "above": 100 } } }
+```
+
+The first picture is shown at `from`, the last one at `to`, the others evenly between them. `from` may be the higher number.
+
+| `by` | Range | Not there |
+|---|---|---|
+| `temperature` | body temperature of Cold Sweat, -150 to 150 | without Cold Sweat, or with `temperature.enabled` off |
+| `health` | percent of the maximum, 0 to 100, without absorption | |
+| `mana` | percent, 0 to 100 | without a mana mod |
+| `hunger` | percent, 0 to 100 | |
+| `air` | percent, 0 to 100, on land 100 | |
+
+- If nothing delivers the value, the picture in the middle is shown. Use an odd number of pictures, so there is a real middle.
+- `shake` lets the picture tremble by one picture from `below` downwards and from `above` upwards. One of the two is enough.
+- The needle follows smoothly, within about three quarters of a second.
+- A gauge has no `time`, `start`, `speed`, `link` or `reverse`.
+
+### Tips
+
+**Lanterns and steam**
+
+- Paint the lamp in the still picture a little darker, otherwise you hardly see the light that pulses over it.
+- Do not let a flame go down to 0. A range of 0.6 to 1 looks calm.
+- Leave the steam out of the still picture; it shows through between the pictures of the strip.
+
+**Gears**
+
+- **Length of the strip:** only until the gear looks the same again. That is 360 degrees divided by the greatest common divisor of teeth and spokes. 12 teeth and 8 spokes: 360 / 4 = 90 degrees, that is 3 teeth. 8 teeth and 8 spokes: one tooth.
+- **Pictures:** about 12 per tooth, and none for longer than about 100 ms. Fewer look like the ticking of a clock.
+- **Only teeth and spokes** belong in the strip. Hub and rim stay in the still picture, and light and shadow do not turn with the gear.
+- Paint behind the teeth what one sees between them. Over the groove put an opaque dark plate into the still picture, then there is no warning about the covered groove.
+- Cut the strip close to the gear, and let equal gears share a file: that saves graphics memory. Each picture needs width x height x 4 bytes, and a third more for its mipmaps in a higher resolution.
+
 ## Replacing a graphic of a built-in theme
 
 A resource pack can replace single graphics of a built-in theme: put a file with the same name in `assets/hudscope/hudscope_themes/<theme>/`, for example `assets/hudscope/hudscope_themes/forge/hotbar_selection.png` (the example pack does that). Every theme that takes that graphic from Forge gets yours too.
@@ -398,14 +563,14 @@ A resource pack can replace single graphics of a built-in theme: put a file with
 - Same size as the original (in GUI pixels): nothing else to do. Another size: also copy the `theme.json` of that theme into your pack and set the offset.
 - **The built-in themes are HD:** the seven by The Floofy Poofy *since 0.4.0*, Forge *since 0.4.1* (Vanilla: only the orb frames and the medallion). Their belt, flat belt, orb frame, shield, toughness and medallion are pictures at scale 4 with a `.png.mcmeta`. You can replace them with 1:1 pictures (no `.png.mcmeta` needed, see [Giving a picture a scale](#giving-a-picture-a-scale)) or with HD pictures of your own (with a `.png.mcmeta`). The built-in resource pack "Hudscope Pixel Themes" does exactly that with its 1:1 pictures.
 - **Groups of the seven themes by The Floofy Poofy:** their shield and toughness pictures are 28 x 33 GUI pixels, their medallion with ring and fills 30 x 30 (Archwood 34 x 34), larger than the places (26 x 29 and 26 x 26) of the templates. Replace the shield together with `armor_shield_tough`, and the medallion together with `level_medallion_ring`, `level_medallion_fill` and `level_medallion_fill_top`, otherwise the group does not fit and comes from the fallback.
-- The Cold Sweat overlays of the theme are not used on a canvas you replace (they belong to the old picture). Copy the matching overlays from the templates into your pack, or draw new ones, if you want to keep them.
+- The Cold Sweat overlays of the theme are not used on a canvas you replace (they belong to the old picture). Copy the matching overlays from the templates into your pack, or draw new ones, if you want to keep them. *Since 0.5.0* the same is true for the animations of a theme from a resource pack (the built-in themes have none).
 - **Resource packs for Hudscope before 0.3.0** replaced files in `assets/hudscope/textures/gui/hud/` or `textures/gui/sprites/hud/`. These folders are no longer used: move the files to `assets/hudscope/hudscope_themes/forge/` with the same names (the overlays to `overlays/`).
 
 ## Testing
 
 1. Turn your pack on and choose your theme in the config screen. F3+T reads changed pictures and the `theme.json` again at once.
-2. `/hudscope themes`: your theme in green without warnings is fine; in gold with its warnings; in red if it could not be loaded. *Since 0.4.0* a turquoise line "higher resolution (x4): belt.png, orb_frame.png, ..." lists the pictures with a scale above 1 and, if they come from another resource pack than the `theme.json`, that pack: check that every HD picture is there. *Since 0.4.1* "edges: ..." tells how the glass and the groove meet each HD orb frame, and "game sprites: ..." names the sprites.
-3. Look at it at GUI scale 2, 3 and 4, with and without Spell Engine (flat belt), in Creative mode, with *Decorations* off, while casting, with effects beside and above the orbs (the *Example Effects* button of the config screen helps), and with Cold Sweat at `/temp set @s -120` and `120` if you made overlays.
+2. `/hudscope themes`: your theme in green without warnings is fine; in gold with its warnings; in red if it could not be loaded. *Since 0.4.0* a turquoise line "higher resolution (x4): belt.png, orb_frame.png, ..." lists the pictures with a scale above 1 and, if they come from another resource pack than the `theme.json`, that pack: check that every HD picture is there. *Since 0.4.1* "edges: ..." tells how the glass and the groove meet each HD orb frame, and "game sprites: ..." names the sprites. *Since 0.5.0* "layers: ...", "overhang in front: ..." and "animations: ..." list what the theme has of these.
+3. Look at it at GUI scale 2, 3 and 4, with and without Spell Engine (flat belt), in Creative mode, with *Decorations* off, while casting, with effects beside and above the orbs (the *Example Effects* button of the config screen helps), and with Cold Sweat at `/temp set @s -120` and `120` if you made overlays. With animations: stand, walk, sneak and sprint, move an orb away in the layout editor, so you see the whole end of the belt, and turn *Animations* off.
 
 ### Messages in the log
 
@@ -449,6 +614,26 @@ Every message starts with `Hudscope theme <id>:` in `logs/latest.log` and is lis
 | *Since 0.4.1:* `"sprites.armor_shield": "x" and "y" must be whole numbers from -64 to 64; the sprite is in the middle` / `sprites.armor_shield.toughTint = ... is not a colour (#RRGGBB)` | Fix the value |
 | *Since 0.4.1:* `theme.json: "sprites" has "armor_shield", but the theme also has ....png; the sprite is not used` | Remove the picture or the entry |
 | *Since 0.4.1:* `armor_shield: the sprite ... is missing (no ...); using the shield of ...` / `... cannot be read (...)` | A typo in the id, or the mod or pack with the sprite is not there |
+| *Since 0.5.0:* `theme.json: "layers": ... needs an object with one part of the HUD per key, e.g. "shield": -10` / `"layers" has "...", which is no part of the HUD (known: ...); ignored` / `layers.... = ... is no whole number from -1000 to 1000; ignored` | Fix the entry, see [Layers](#layers-since-050) |
+| *Since 0.5.0:* `....png: ... % of it are behind belt.png (layers: shield -10, belt 0)` (or `belt_flat.png`) | The belt hides the part nearly completely. Cut an opening into the belt or remove the layer |
+| *Since 0.5.0:* `theme.json: "overhangFront": ... needs a list of names (known: xp_divider, hotbar_selection)` / `"overhangFront" has ..., which cannot be in front (known: ...); ignored` | Write it as `["xp_divider"]` |
+| *Since 0.5.0:* `theme.json: "overhangFront" has "...", but the theme has no picture of its own for it; that entry is not used` | Add the picture or remove the entry |
+| *Since 0.5.0:* `theme.json: "animations": ... needs a list of entries, e.g. ...` / `animation 1: ... needs an object with "file", "on", "x", "y", "time" and "frames" or "pulse"; left out` | Write it as `[ { ... }, { ... } ]` |
+| *Since 0.5.0:* `animation 1 (steam) needs either "frames" or "pulse"; left out` (or `..., not both`) | Every entry has one of them. The number counts the entries of the list, in brackets is the file |
+| *Since 0.5.0:* `animation 1 (...): "file": ... is no file name of a picture in the theme folder; left out` / `the theme has no ....png; left out` | A typo, upper case, or the picture is missing |
+| *Since 0.5.0:* `animation 1 (...): "on": ... is no picture an animation can lie on (known: ...); left out` | Use one of the file names in the message |
+| *Since 0.5.0:* `animation 1 (...) lies on ..., but the theme has no picture of its own for it; left out` | That picture comes from the fallback. Add it to your theme |
+| *Since 0.5.0:* `animation 1 (...) needs "x" and "y" in whole GUI pixels from -512 to 512, from the place of ... on; left out` | Whole numbers, in GUI pixels also for HD pictures |
+| *Since 0.5.0:* `"frames": ... must be a whole number from 2 to 64` / `"pulse": ... must be "wave" or "flicker"` / `"from" ... and "to" ... must be opacities with 0 <= from <= to <= 1` (each `; left out`) | Fix the value |
+| *Since 0.5.0:* `"time": ... must be the ms of one loop, from 800 (16 frames of at least 50 ms) to 600000; left out` | Too short for so many pictures: a longer `time` or fewer pictures |
+| *Since 0.5.0:* `"start": ... must be whole ms from 0 to 600000; starting at 0` / `"mirror": ... must be true or false; not mirrored` / `"reverse": ... must be true or false; not reversed` / `"link": ... must be a name; it runs alone` | Fix the value. The animation runs without it |
+| *Since 0.5.0:* `"animation 1 (...)" has unknown keys [...] (known: ...)` | A typo, or a key that does not fit, for example `time` together with `value` or `reverse` with `pulse` |
+| *Since 0.5.0:* `....png is ... pixels high, which cannot be divided into ... frames of the same height; left out` / `has frames of ... x ..., which is no whole multiple of its scale ...; left out` | Fix the height of the strip or `frames` |
+| *Since 0.5.0:* `animation 1 (...): ....png covers the liquid: ...; used anyway` | It lies over the glass or the groove. Move it, or put an opaque plate below it into the orb frame |
+| *Since 0.5.0:* `"speed": ... needs an object, e.g. ...; it runs steadily` / `"speed" by ... is not known (known: movement); its speed does not change by it` / `"speed" sprint 5 must be a number from 0 to 4; using 2` | Fix the value, see [Follow the player](#follow-the-player-speed) |
+| *Since 0.5.0:* `at speed 2 its pictures would change faster than every 50 ms; it runs at most at 1.5` (for a pulse `its loop would take less than 500 ms`) | A longer `time`, fewer pictures or a lower level. The animation runs, only slower |
+| *Since 0.5.0:* `"link" "..." already has the "speed" of animation 1 (...); this one is not used` | Only one entry of a `link` has a `speed` |
+| *Since 0.5.0:* `"value": ... needs "by" and two different numbers "from" (first picture) and "to" (last picture); left out` / `"value" by ... is not known (known: ...); it shows the picture in the middle` / `"shake": ... needs a number "below" or "above" or both; ...` | Fix the value, see [Gauges](#gauges-value) |
 
 *Since 0.4.0* the messages about sizes give pictures with a higher scale in GUI pixels and in picture pixels, for example `is 330 x 66 GUI pixels (1320 x 264 at scale 4), smaller than its place of 332 x 67`. The message about the glass and the groove then gives its coordinates in GUI pixels and, for a frame with `grooveCovered`, counts only the pixels outside it.
 
@@ -471,6 +656,13 @@ Not about a single theme:
 - **An HD orb frame that is see-through right next to the glass or the groove:** then the liquid cannot reach under it and ends in steps. Keep the frame opaque there (see [Orb frames: smooth edges](#orb-frames-smooth-edges-since-041)).
 - **A smooth round cut-out and Hudscope 0.4.0:** that version needs stairs of whole GUI pixels and uses the fallback. Write "Needs Hudscope 0.4.1 or later" into the description of your pack.
 - **`"scale": 4` in the `theme.json` and 1:1 ring and fill of the medallion without a `.png.mcmeta`:** they get scale 4 too and come from the fallback, with a warning.
+
+- **An animation on `"xp_divider"`:** `on` needs the file name, for example `"xp_divider_engraved"`. Only `overhangFront` uses the short name. If your theme has several dividers, each needs an entry of its own.
+- **`time` in an entry with `value`:** a gauge follows the value, it has no time of its own.
+- **A second `speed` in a `link` group:** one entry sets it for all of them.
+- **The height of a strip cannot be divided by `frames`:** usually a row too many or a wrong number of pictures.
+- **`x` and `y` measured from the corner of the picture:** they count from the corner of its place. If your orb frame has the offset `y -44`, something at the top edge of the picture is at `y -44`, not at 0.
+- **Animations and a Hudscope older than 0.5.0:** it shows the still picture only, so a gauge has no needle. Say in your pack's description which Hudscope it needs.
 
 ## Using a theme in a modpack
 

@@ -21,7 +21,7 @@ All integrations are optional and work without any setup. The displays Hudscope 
 ## Settings of the other mods that still count
 
 - **Spell Engine:** keys, key fallback to the hotbar, bypass key and sneaking option, target name.
-- **Combat Roll:** arrow color, background opacity, show when full, show in creative, show the key. The position of the key label does not apply.
+- **Combat Roll:** arrow color, background opacity, show when full, show in creative, show the key. The position of the key label does not apply. If you hide the roll charges in the layout editor (*since 0.5.0*), Combat Roll's own display stays hidden too.
 - **AppleSkin:** the switches for the food preview (also for the offhand) and the health preview, and the strength of the blinking. Saturation is always shown.
 - **Artifacts:** `enableCooldownOverlay`. Its offset does not apply.
 - **Cold Sweat:** Show Frozen Health, Icon Bobbing (the icons of the readout), Show Body Temperature Icon, Show Body Temperature Readout, Show World Temperature Gauge, Celsius, Temperature Offset, High Contrast, Custom hotbar layout. Its offsets for the icons do not apply, because Hudscope draws the readout at its own place.
@@ -62,6 +62,7 @@ The thermometer counts in the hotbar, the offhand or the Curios slot *charm*, li
 
 - Cold Sweat's temperature icons at the hotbar (body icon, coarse gauge, world gauge) are hidden while the Hudscope HUD is on. Cold Sweat keeps computing its body temperature off screen, so its frozen hearts and screen effects (frost at the edges, heat haze, sway) work as before.
 - Its food effects panel in the lower right corner moves up when it would be under the right orb or the effects beside it.
+- *Since 0.5.0* a theme can show the body temperature as a gauge, like the theme [Steampunk](Themes#steampunk) does. The gauge follows your body temperature also when the readout is hidden or `temperature.orbEffects` is off, but not with `temperature.enabled` off.
 - With Cold Sweat's *Custom hotbar layout* the item name stays at its place above the HUD.
 
 All of this can be switched in the section `temperature` of the [[Configuration]].

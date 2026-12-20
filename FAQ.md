@@ -13,7 +13,10 @@ In the groove on the outside of the health orb, or in the right orb if you have 
 The medallion with your level fills up from below. If you prefer a bar, set *XP Display* to *Bar* in the settings.
 
 **Can I move the HUD or parts of it?**
-Yes, *since 0.4.0* with the layout editor: the *Edit Layout* button in the config screen or `/hudscope layout`. Drag the parts, detach them from the belt or hide them. See [[Layout]].
+Yes, *since 0.4.0* with the layout editor: the *Edit Layout* button in the config screen or `/hudscope layout`. Drag the parts, detach them from the belt or hide them. *Since 0.5.0* the roll charges of Combat Roll are a part of their own too. See [[Layout]].
+
+**Can I put a part behind the belt or in front of another one?**
+Yes, *since 0.5.0*: right click it in the layout editor and choose *Send backward* or *Bring forward*. See [Layout](Layout#in-front-and-behind-since-050).
 
 **Can I make the HUD smaller?**
 No, it follows Minecraft's GUI scale and has no scale of its own.
@@ -84,11 +87,20 @@ The config names a theme that does not exist, for example because its resource p
 **Something sticks out over my HUD in some themes.**
 Those are the decorations of the theme. They never cover items or numbers; turn off *Decorations* if you prefer the HUD without them.
 
+**Where do I get the Steampunk theme?**
+It is a resource pack of its own, not part of the mod. Download and how to use it: [Themes](Themes#steampunk).
+
+**How do I stop the movement of a theme?**
+Turn off *Animations* in the settings, section *Theme*. Steam and gears stand still then, and lanterns burn steadily. A gauge keeps showing its value.
+
+**The needle of the gauge in Steampunk stays in the middle.**
+It shows the body temperature of Cold Sweat. Without Cold Sweat, or with *Temperature in the HUD* turned off in the settings, there is nothing to show. In the middle it also stands when you are neither cold nor hot.
+
 **I like the pixel look of 0.3.x better.**
 Switch on the built-in resource pack *Hudscope Pixel Themes* under *Options → Resource Packs*, like Programmer Art. It comes with the mod and has pixel-art versions of all ten themes, *since 0.4.1* also of Forge, the default look. See [Themes](Themes#high-resolution-and-the-classic-pixel-look-since-040).
 
 **Do the HD themes need much memory?**
-A few MB of graphics memory for each theme you have seen since the last resource reload.
+A few MB of graphics memory for each theme you have seen since the last resource reload. Steampunk in high resolution needs about 13 MB of graphics memory because of its many animations, Steampunk (Pixel) less than 1 MB.
 
 **Can I make my own theme?**
 Yes, in a resource pack. See [Creating a theme](Creating-a-theme).

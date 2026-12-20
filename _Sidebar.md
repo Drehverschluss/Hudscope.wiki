@@ -13,6 +13,7 @@
 **Customizing**
 - [For pack makers](For-Pack-Makers)
 - [Creating a theme](Creating-a-theme)
+- [Example: Steampunk](Example-Steampunk)
 
 **Reference**
 - [[Compatibility]]

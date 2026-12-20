@@ -17,7 +17,7 @@ I built it mainly for my modpack [ImmersiveRPG & MineColonies](https://www.curse
 - **Body temperature** with Cold Sweat: ice and heat in the orbs, on the frames and the belt, frozen health as a lid of ice.
 - **Layout editor:** drag every part of the HUD where you want it, detach it from the belt or hide it. See [[Layout]].
 - **Ten themes** in high resolution, from stone and bronze to geode and End, and two in the look of the normal Minecraft interface, switching by dimension. The classic pixel look comes as a built-in resource pack. See [[Themes]].
-- **Your own themes** in a resource pack, with templates and an example pack. See [Creating a theme](Creating-a-theme).
+- **Your own themes** in a resource pack, with templates and two example packs. *Since 0.5.0* they can move: steam, turning gears, gauges. See [Creating a theme](Creating-a-theme).
 - **Status effects** with three positions, optional frames and three ways to show the remaining time.
 - **Every integration is optional.** What you don't have installed simply isn't there. See [[Integrations]].
 - **Config screen** with your real HUD as a preview. See [[Configuration]].
@@ -38,9 +38,10 @@ I built it mainly for my modpack [ImmersiveRPG & MineColonies](https://www.curse
 | [The HUD](The-HUD) | Orbs, belt, XP, skills, effects and special cases such as riding or creative mode |
 | [[Integrations]] | What Hudscope shows for each mod, what it hides, what happens if an integration fails |
 | [[Configuration]] | The config screen and all options of `client.json` |
-| [[Layout]] | The layout editor: moving, detaching and hiding parts, the section `layout` |
-| [[Themes]] | The ten themes, the pixel look, choosing one, themes by dimension, decorations, `/hudscope themes` |
-| [Creating a theme](Creating-a-theme) | Your own theme in a resource pack: every file, `theme.json`, templates, example pack |
+| [[Layout]] | The layout editor: moving, detaching and hiding parts, what lies in front, the section `layout` |
+| [[Themes]] | The ten themes, the pixel look, Steampunk to download, choosing one, themes by dimension, decorations and animations, `/hudscope themes` |
+| [Creating a theme](Creating-a-theme) | Your own theme in a resource pack: every file, `theme.json`, layers, animations, templates, example pack |
+| [Example: Steampunk](Example-Steampunk) | A complete theme with animations, explained file by file |
 | [For pack makers](For-Pack-Makers) | Pack defaults, layout, class resources, hiding layers and effects, chat width |
 | [[Compatibility]] | Versions, other HUD mods, shaders, servers |
 | [Known limitations](Known-Limitations) | What Hudscope cannot do |

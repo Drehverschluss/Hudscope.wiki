@@ -58,12 +58,13 @@ How the themes look and how they switch: [[Themes]].
 | `byDimension` | `true` | In a dimension listed in `dimensions` the HUD shows its theme, elsewhere the default one. `false`: always the default theme |
 | `dimensions` | Nether: `hudscope:nether_fortress`, End: `hudscope:end` | Pairs `"dimension id": "theme id"`, also for dimensions of other mods. Unknown dimensions and themes are kept |
 | `decorations` | `true` | Decorations of a theme beyond the belt and the orbs (battlements, lanterns, crowns). `false`: every graphic is cut to its place |
+| `animations` | `true` | *Since 0.5.0:* parts of a theme may move, for example steam, gears or flickering lanterns. `false`: they stand still, only gauges keep showing their value. Only some themes have animations; the built-in ones do not |
 
 In the config screen *Theme* is a button that switches through the loaded themes, and *Themes of Dimensions* is a text field with the pairs `dimension = theme`, separated by commas; Tab completes a dimension or a theme.
 
 ### layout
 
-*Since 0.4.0.* Where the parts of the HUD are, written by the layout editor; only the parts that differ from the default are listed. The config screen has no rows for it, only the *Edit Layout* button. The keys, the anchors and an example: [Layout](Layout#the-section-layout-in-clientjson).
+*Since 0.4.0.* Where the parts of the HUD are, written by the layout editor; only the parts that differ from the default are listed. *Since 0.5.0* it also holds the `layer` of a part: what lies in front of what. The config screen has no rows for it, only the *Edit Layout* button. The keys, the anchors and an example: [Layout](Layout#the-section-layout-in-clientjson).
 
 ### xp
 
@@ -123,7 +124,7 @@ Only with Cold Sweat; without it the options are greyed out in the config screen
 | `/hudscope config` | opens the config screen |
 | `/hudscope layout` | opens the layout editor (*since 0.4.0*) |
 | `/hudscope reload` | reads `client.json` and `class_resources.json` again |
-| `/hudscope themes` | lists every theme found with its author, the resource pack it comes from and the warnings of the last resource load (also in the log); *since 0.4.0* also its pictures with a higher resolution ("higher resolution: ..."), *since 0.4.1* how glass and groove meet its orb frames ("edges: ...") and the sprites of the game it uses ("game sprites: ..."), see [[Themes]] |
+| `/hudscope themes` | lists every theme found with its author, the resource pack it comes from and the warnings of the last resource load (also in the log); *since 0.4.0* also its pictures with a higher resolution ("higher resolution: ..."), *since 0.4.1* how glass and groove meet its orb frames ("edges: ...") and the sprites of the game it uses ("game sprites: ..."), *since 0.5.0* its layers ("layers: ..."), what lies in front of the skill frames ("overhang in front: ...") and its animations ("animations: ..."), see [[Themes]] |
 
 **Keys** (*Options → Controls → Hudscope*, none bound by default): *Open settings* opens the config screen, *Edit layout* (*since 0.4.0*) the layout editor.
 

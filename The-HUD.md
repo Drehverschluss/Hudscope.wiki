@@ -1,6 +1,6 @@
 # The HUD
 
-The pictures on this page show the theme Forge. Nine more themes change how the belt, the orb frames and the slots look, but not where anything is: see [[Themes]].
+The pictures on this page show the theme Forge. Nine more themes change how the belt, the orb frames and the slots look, but not where anything is: see [[Themes]]. You can move every part and decide which one lies in front: see [[Layout]].
 
 - [Orbs](#orbs)
 - [Belt](#belt)
@@ -51,8 +51,8 @@ The ring on the outside shows one thing at a time: **air** (white) under water, 
 
 - **Hotbar and offhand** are always visible.
 - **Armor** is the number on the shield. Armor toughness darkens the shield from below; at 12 (full netherite armor) it is completely dark (`belt.toughnessFull`).
-- **Roll charges** (Combat Roll) are the arrows on the lower right. With more than four charges, "+N" counts the others.
-- **Attack indicator:** if you set it to *Hotbar* in the video settings, it is in the belt, or above it when the roll charges are there.
+- **Roll charges** (Combat Roll) are the arrows on the lower right. With more than four charges, "+N" counts the others. *Since 0.5.0* you can move them in the layout editor, for example below the crosshair, or hide them; see [Layout](Layout#roll-charges-below-the-crosshair).
+- **Attack indicator:** if you set it to *Hotbar* in the video settings, it is in the right column of the belt. While the roll charges cover that place, and always with the flat belt, it is above the belt.
 
 ## Experience
 

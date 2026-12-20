@@ -22,7 +22,7 @@ Players can change the settings in game. If a pack update should not overwrite t
 
 ## Layout
 
-*Since 0.4.0.* Arrange the HUD in the layout editor (`/hudscope layout`), close it with *Done*, and ship the section `layout` of `client.json` with your defaults. It lists only what differs from the default layout and is the same for every theme. Keys and anchors: [Layout](Layout#the-section-layout-in-clientjson).
+*Since 0.4.0.* Arrange the HUD in the layout editor (`/hudscope layout`), close it with *Done*, and ship the section `layout` of `client.json` with your defaults. It lists only what differs from the default layout and is the same for every theme. *Since 0.5.0* that includes the roll charges and the layers of the parts (what lies in front of what). Keys and anchors: [Layout](Layout#the-section-layout-in-clientjson).
 
 ```json
 {
@@ -46,6 +46,8 @@ resourcePacks:["vanilla","mod_resources","mod/hudscope:resourcepacks/hudscope_pi
 
 - **Choose the theme of your pack:** set `theme.default` in your default `client.json`, and the themes of dimensions in `theme.dimensions`, also for dimensions of other mods. See [[Themes]].
 - **Your own theme:** put it in a resource pack that is on by default. Every file, the `theme.json`, templates and an example pack: [Creating a theme](Creating-a-theme).
+- **Steampunk in your pack** (*since 0.5.0*): the resource pack [Hudscope-Steampunk-Theme.zip](https://github.com/Drehverschluss/Hudscope/raw/main/theme-kit/Hudscope-Steampunk-Theme.zip) is under the MIT license, so you may ship it. Switch it on in your default `options.txt` and set `theme.default` to `hudscope_steampunk:steampunk` or `hudscope_steampunk:steampunk_pixel`, or give it to one dimension.
+- **Themes without movement:** `theme.animations: false` lets the animations of every theme stand still.
 - **Check it:** `/hudscope themes` lists every theme with the warnings of the last resource load.
 
 ```json
